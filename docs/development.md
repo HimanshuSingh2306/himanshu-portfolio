@@ -4,7 +4,7 @@ Use Node 24 and npm from the repository root. Run npm ci after checkout or lockf
 
 ## Structure
 
-- src/app owns the App Router shell, minimal page and Tailwind v4 global tokens. The projects/[slug] directory is reserved for approved case studies and registers no route yet.
+- src/app owns the App Router shell, portfolio and Tailwind v4 global tokens. The projects/[slug] route renders approved studies and development-only layout previews.
 - src/components contains the responsive container and keyboard-accessible theme switch. The layout reads the theme key before paint. Dark is the default. Blocked local storage limits changes to the current document.
 - src/content holds typed records. Empty lists and omitted fields indicate unavailable material. Share records across pages instead of duplicating facts.
 - Fontsource packages supply local Latin WOFF2 files and licenses. Manrope is variable and IBM Plex Mono uses regular weight.
@@ -22,3 +22,9 @@ npm test
 ```
 
 Playwright starts and stops the built app on loopback. Rebuild after changes before testing. For manual development use npm run dev on port 3000. Review keyboard focus, touch targets, saved theme after reload and text wrapping. Run the full accessibility and Lighthouse review on the completed UI in Phase 5.
+
+## Phase 3 review
+
+Run npm run dev to see the labelled development preview. This mode is selected exclusively by Next.js development mode. Abstract artwork marks missing screenshots. Empty sections are omitted from production. Use PLAYWRIGHT_PREVIEW=http://localhost:3000 npm test with the development server running to verify preview behavior. Leave PLAYWRIGHT_PREVIEW unset for production checks.
+
+For a project detail page, change the project kind to study and supply the fields in src/content/models.ts. Confirm all claims and links. Use a reviewed public PDF for resume controls and redacted assets for credentials. Never place unpublished assets in public.

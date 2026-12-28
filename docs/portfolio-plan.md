@@ -1,6 +1,6 @@
 # Himanshu Singh — Portfolio specification and implementation plan
 
-**Owner approved Phase 1 and authorized Phase 2 only.** Review Phase 2 before Phase 3. Keep a clean Git history. Production pushes, merges and public deployment require explicit permission.
+**Owner approved Phase 2 and authorized Phase 3 only. Keep a clean Git history. Production pushes, merges and public deployment require explicit permission.
 
 ## Repository and purpose
 

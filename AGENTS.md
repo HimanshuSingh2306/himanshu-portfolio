@@ -1,6 +1,6 @@
 # Portfolio development rules
 
-- Read docs/portfolio-plan.md and docs/development.md before editing. Phase 2 is the current scope. Wait for explicit Phase 3 approval.
+- Read docs/portfolio-plan.md and docs/development.md before editing. Phase 3 is authorized. Wait for visual approval before Phase 4.
 - Use the existing checkout and preserve user changes. Keep changes focused and history clean. Obtain explicit permission for production pushes, merges and public deployments.
 - Communicate in simple Hinglish. Keep code, documentation and website copy in professional English. Use Himanshu Singh throughout.
 - Keep approved facts in typed content modules. Never invent claims, metrics, links or credentials. Confirm new personal details before publication. Omit unavailable actions and sections.

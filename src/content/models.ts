@@ -13,10 +13,17 @@ export interface Profile {
   interests: string[];
   portrait?: ImageAsset;
   bio?: string;
-  contact?: { email?: string; github?: Url; linkedin?: Url };
+  contact?: {
+    email?: string;
+    github?: Url;
+    linkedin?: Url;
+    other?: { label: string; url: Url }[];
+  };
 }
 
 interface CaseStudy {
+  architecture?: string;
+  lessons?: string[];
   problem: string;
   proposedSolution: string;
   contribution: string;
@@ -26,6 +33,8 @@ interface CaseStudy {
 }
 
 interface ProjectDetails {
+  category?: string;
+  contribution?: string;
   summary: string;
   screenshots?: ImageAsset[];
   technologies: string[];
@@ -40,16 +49,27 @@ export type Project = { title: string; slug: string } & (
 );
 
 export interface Background {
-  education: { institution: string; field: string; expectedGraduation: number }[];
+  education: {
+    institution: string;
+    field: string;
+    expectedGraduation: number;
+    cgpa?: string;
+  }[];
   skills: { category: string; items: string[] }[];
   experience: {
-    kind: "internship" | "training";
+    kind: "internship" | "training" | "industrial training" | "summer training";
     organization: string;
     role: string;
     period: string;
     responsibilities: string[];
+    accomplishments?: string[];
   }[];
-  achievements: { event: string; date: string; role?: string; outcome?: string }[];
+  achievements: {
+    event: string;
+    date: string;
+    role?: string;
+    outcome?: string;
+  }[];
   certifications: {
     title: string;
     issuer: string;
