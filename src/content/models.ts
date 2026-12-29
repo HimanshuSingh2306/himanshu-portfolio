@@ -112,7 +112,13 @@ export interface Experience {
   supportingLinks?: Url[];
 }
 
+export type ApprovedDocument =
+  | { kind: "image"; image: ImageAsset }
+  | { kind: "pdf"; file: Pdf; alt: string };
+
 export interface Achievement {
+  letter?: ApprovedDocument;
+  photo?: ImageAsset;
   id: "evolothon" | "top-ten" | "letter" | "venturex" | "uhack" | "sih";
   title: string;
   classification: string;
@@ -144,5 +150,5 @@ export interface Credential {
   received: boolean;
   publiclyVisible: boolean;
   verification?: Url;
-  preview?: { kind: "image"; image: ImageAsset } | { kind: "pdf"; file: Pdf };
+  preview?: ApprovedDocument;
 }

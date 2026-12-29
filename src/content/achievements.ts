@@ -1,3 +1,4 @@
+import { appreciation, campus } from "./approved-assets";
 import type { Achievement } from "./models";
 
 export const academics = {
@@ -20,12 +21,12 @@ export const achievements: Achievement[] = [
     description: `Recognized among the Top-10 students for first-semester academic performance with an SGPA of ${academics.semester1}/10.`,
   },
   {
-    id: "letter", title: "Academic Letter of Appreciation", classification: "First sessional test",
+    id: "letter", letter: appreciation, title: "Academic Letter of Appreciation", classification: "First sessional test",
     featured: true, date: "14 November 2025", location: academics.institution,
     description: "Received a Letter of Appreciation for outstanding performance in the first sessional test, achieving 95 out of 100 marks.",
   },
   {
-    id: "venturex", title: "VentureX", classification: "Participant", date: "7–9 August 2026",
+    id: "venturex", photo: campus, title: "VentureX", classification: "Participant", date: "7–9 August 2026",
     location: "Indian Institute of Technology (Indian School of Mines), Dhanbad",
     organizer: "Entrepreneurship Cell", team: "Model Mavericks", parent: "E-Summit 2026",
     description: "Participated in the 36-hour VentureX hackathon as part of E-Summit 2026 at IIT (ISM) Dhanbad with Team Model Mavericks, exploring an E-Waste Recommerce and Buyback problem statement through collaborative ideation and time-constrained problem-solving.",

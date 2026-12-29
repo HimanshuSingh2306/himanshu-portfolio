@@ -1,3 +1,4 @@
+import { CertificateAction } from "./records";
 import Link from "next/link";
 import { BadgeCheck } from "lucide-react";
 import type { Credential, Experience } from "@/content/models";
@@ -16,7 +17,8 @@ export function ExperienceTimeline({ entries, certificates }: {
       <p>Hands-on technical training and project work across machine learning, Generative AI, Android development and networking.</p>
       {entries.map(e => {
         const project = projects.find(p => p.slug === e.associatedProjectSlug && p.kind === "study");
-        const count = certificates.filter(c => c.experienceId === e.id && c.received).length;
+        const associated = certificates.filter(c => c.experienceId === e.id && c.received);
+        const count = associated.length;
         return (
           <article key={e.id}>
             <div className="period">
@@ -48,6 +50,7 @@ export function ExperienceTimeline({ entries, certificates }: {
                   {[...e.responsibilities, ...e.outcomes ?? []].map(line => <li key={line}>{line}</li>)}
                 </ul>
               </details>
+              <CertificateAction records={associated} />
             </div>
           </article>
         );

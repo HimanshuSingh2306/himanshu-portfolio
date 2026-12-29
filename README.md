@@ -11,7 +11,7 @@ Use Node.js 24 and npm. From the repository root run `npm ci`, then `npm run dev
 - Edit identity, interests and approved contact information in `src/content/profile.ts`. Update school results, skills and resume references in `src/content/background.ts`. Use `achievements.ts` for semester results and milestones, `experience.ts` for program details and `certifications.ts` for reviewed credential metadata.
 - Add a unique slug and title in `src/content/projects.ts`. Start with kind `title`. Use `card` for approved summaries and technology tags or `study` for a complete case study. See `src/content/models.ts` for the exact fields.
 - Place approved assets in `public/profile`, `public/projects/<slug>`, `public/certificates` or `public/resume`. Reference them from the site root without the public prefix. Include image dimensions and meaningful alt text. Check every file for private data and metadata before copying.
-- Keep credential metadata separate from asset publication. The learning section currently displays text only. Replace the resume with a reviewed PDF and update its file and title together. Only use reviewed, available files.
+- Register reviewed documents in `src/content/approved-assets.ts` only after specific approval. See the development guide for the document viewer. Replace the resume with a reviewed PDF and update its file and title together. Only use reviewed, available files.
 - Change palette variables in `src/app/globals.css` for both themes. Update color assertions after intentional token changes.
 
 ## Release

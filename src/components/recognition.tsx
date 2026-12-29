@@ -1,3 +1,6 @@
+import Image from "next/image";
+import { DocumentViewer } from "./document-viewer";
+import { CertificateAction } from "./records";
 import Link from "next/link";
 import { achievements } from "@/content/achievements";
 import { certifications, cloudLearning } from "@/content/certifications";
@@ -20,6 +23,13 @@ function Participation({ event }: { event: Achievement }) {
       <p>{event.description}</p>
       {event.detail && <p>{event.detail}</p>}
       {event.organizer && <p>Organized by {event.organizer}</p>}
+      {event.photo && (
+        <figure className="event-photo">
+          <Image {...event.photo} alt={event.photo.alt} unoptimized loading="lazy" />
+          <figcaption>VentureX · E-Summit 2026 at IIT (ISM) Dhanbad</figcaption>
+        </figure>
+      )}
+      <CertificateAction records={certifications.filter(c => c.achievementId === event.id)} />
       <ProjectLink slug={event.project} />
     </details>
   );
@@ -36,6 +46,7 @@ export function Milestones() {
             <p>{a.description}</p>
             <small>{[a.date, a.location].filter(Boolean).join(" · ")}</small>
             <ProjectLink slug={a.project} />
+            {a.letter && <DocumentViewer label="View Appreciation Letter" items={[{title: a.title, media: a.letter}]} />}
           </article>
         ))}
       </div>
@@ -70,6 +81,7 @@ export function Learning() {
                 <p>{[c.classification, c.issuer, period].filter(Boolean).join(" · ")}</p>
                 {c.date && <p>Issued {c.date}</p>}
                 {c.notes && <p>{c.notes}</p>}
+                <CertificateAction records={[c]} />
               </article>
             );
           })}

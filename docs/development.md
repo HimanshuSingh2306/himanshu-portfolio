@@ -49,4 +49,10 @@ Maintain the approved display order in src/content/achievements.ts. The academic
 
 VentureX confirms participation with Team Model Mavericks at E-Summit 2026. The organizer is named separately from the issuer. August 18 is the certificate issue date. The event dates, 36-hour duration and selected problem statement come from the participant. UHack confirms participation. The researcher role is participant-supplied. The letter belongs to academic recognition. Google Cloud exercises are learning activities outside the reviewed certificate count.
 
-Document review means inspection of supplied evidence and does not imply independent issuer authentication. Nine reviewed credentials are represented by public metadata only. Keep all documents and event photos outside the checkout. Publishing any sanitized copy or verification link requires separate owner approval, a privacy review and an explicit viewer change. Check both the production output and Git index before committing.
+Document review means inspection of supplied evidence and does not imply independent issuer authentication. The owner approved nine sanitized credentials, the academic letter and the individual campus crop for local review. This does not authorize external deployment. Keep originals, verification tokens, and review packages outside the repository.
+
+## Approved document viewer
+
+The explicit allowlist in src/content/approved-assets.ts maps credential IDs to sanitized media. The letter and campus image belong to achievements. Certification visibility controls the UI only. Files inside public are directly accessible, so remove the file as well as the metadata when withdrawing an asset.
+
+Use lossless WebP with the approved pixel dimensions, descriptive alternative text and no metadata. Compare decoded pixels to the approved copy. For PDFs, verify the exact reviewed bytes and check for links, attachments, metadata and identifiers. Never copy review archives into public. The native dialog mounts a single requested file, offers full size for images and an open/download fallback for PDFs, and restores keyboard focus. Test each association in tests/documents.spec.ts.

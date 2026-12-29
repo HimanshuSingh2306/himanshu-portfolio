@@ -1,4 +1,5 @@
-import type { Credential, Experience, Achievement } from "./models";
+import { approvedCertificates } from "./approved-assets";
+import type { Credential, Experience } from "./models";
 import { experience } from "./experience";
 import { achievements } from "./achievements";
 
@@ -8,7 +9,7 @@ function program(id: Experience["id"]) {
   return entry;
 }
 
-function participation(id: Achievement["id"]) {
+function participation(id: "uhack" | "venturex") {
   const event = achievements.find(a => a.id === id);
   if (!event) throw new Error("Missing event " + id);
   return {
@@ -22,7 +23,8 @@ const netcamp = {
   group: "Networking and Web Development", classification: "Technical training",
 } as const;
 
-const reviewed: Omit<Credential, "publiclyVisible" | "received" | "reviewed">[] = [
+type Reviewed = Omit<Credential, "publiclyVisible" | "received" | "reviewed" | "id"> & { id: keyof typeof approvedCertificates };
+const reviewed: Reviewed[] = [
   {
     id: "pbel", experienceId: "pbel", title: program("pbel").title,
     group: "Generative AI", issuer: "IBMMooc", date: "16 September 2026",
@@ -52,9 +54,10 @@ const reviewed: Omit<Credential, "publiclyVisible" | "received" | "reviewed">[] 
   },
 ];
 
-// Only display metadata. Receipt and review never grant publication rights.
+// Publication requires a separately approved asset for this exact record.
 export const certifications: Credential[] = reviewed.map(item => ({
-  ...item, received: true, reviewed: true, publiclyVisible: false,
+  ...item, received: true, reviewed: true, publiclyVisible: true,
+  preview: approvedCertificates[item.id],
 }));
 
 export const cloudLearning = {

@@ -25,7 +25,7 @@ for (const theme of ["dark", "light"]) {
         sections: Array.from(document.querySelectorAll("section")).every(
           (s) => s.scrollHeight <= s.clientHeight + 1,
         ),
-        images: Array.from(document.images).every(
+        images: Array.from(document.images).filter(i => !i.closest("details:not([open])")).every(
           (i) => i.complete && i.naturalWidth > 0,
         ),
         anchors: Array.from(
@@ -359,7 +359,7 @@ test("recognition, participation and metadata respect publication decisions", as
   await expect(page.locator("#education")).toContainText(/8.95\/10.*9.00\/10/);
   const learning = page.locator("#credentials");
   await expect(learning.locator("summary")).toHaveCount(7);
-  await expect(learning.locator("a, iframe, img, button")).toHaveCount(0);
+  await expect(learning.locator("a, iframe, img")).toHaveCount(0);
   for (const summary of await page.locator("#achievements summary, #credentials summary").all()) {
     await summary.press("Enter");
     await expect(summary.locator("..")).toHaveJSProperty("open", true);

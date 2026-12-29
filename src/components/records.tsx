@@ -1,33 +1,5 @@
-import Image from "next/image";
-import type { Background } from "@/content/models";
-
-export function Certificate({
-  item,
-}: {
-  item: Background["certifications"][number];
-}) {
-  if (!item.received || !item.publiclyVisible) return null;
-  const media = item.preview;
-  return (
-    <article className="panel">
-      <h3>{item.title}</h3>
-      <p>
-        {[item.issuer, item.date].filter(Boolean).join(" · ")}
-      </p>
-      {item.verification && <a href={item.verification}>Verify credential ↗</a>}
-      {media?.kind === "image" && (
-        <details>
-          <summary>Enlarge certificate</summary>
-          <Image {...media.image} alt={media.image.alt} />
-          <a href={media.image.src}>Open full image</a>
-        </details>
-      )}
-      {media?.kind === "pdf" && (
-        <DocumentView file={media.file} title={item.title} />
-      )}
-    </article>
-  );
-}
+import type { Credential } from "@/content/models";
+import { DocumentViewer } from "./document-viewer";
 
 export function DocumentView({
   file,
@@ -57,4 +29,13 @@ export function DocumentView({
       </details>
     </div>
   );
+}
+
+export function CertificateAction({ records }: { records: Credential[] }) {
+  const items = records.flatMap(c =>
+    c.received && c.reviewed && c.publiclyVisible && c.preview
+      ? [{ title: c.title, media: c.preview }] : []
+  );
+  if (!items.length) return null;
+  return <DocumentViewer items={items} label={items.length > 1 ? "View Certificates (" + items.length + ")" : undefined} />;
 }
