@@ -14,6 +14,7 @@ export function DocumentViewer({ items, label = "View Certificate" }: {
   const dialog = useRef<HTMLDialogElement>(null);
   const trigger = useRef<HTMLButtonElement>(null);
   const titleId = useId();
+  const [failed, setFailed] = useState(false);
   const [zoom, setZoom] = useState(false);
   const [index, setIndex] = useState<number | null>(null);
   const current = index === null ? undefined : items[index];
@@ -41,6 +42,7 @@ export function DocumentViewer({ items, label = "View Certificate" }: {
         aria-labelledby={titleId}
         onClose={() => {
           setZoom(false);
+          setFailed(false);
           setIndex(null);
           trigger.current?.focus({ preventScroll: true });
         }}
@@ -70,24 +72,31 @@ export function DocumentViewer({ items, label = "View Certificate" }: {
 
             {group && (
               <select aria-label="Select certificate" value={index ?? 0}
-                onChange={event => { setZoom(false); setIndex(Number(event.target.value)); }}>
+                onChange={event => { setZoom(false); setFailed(false); setIndex(Number(event.target.value)); }}>
                 {items.map((item, i) => <option key={item.title} value={i}>{i+1}. {item.title}</option>)}
               </select>
             )}
             <div className="document-stage" key={current.title} data-zoom={zoom}
+              onErrorCapture={event => {
+                if (event.target instanceof HTMLImageElement) {
+                  setZoom(false);
+                  setFailed(true);
+                }
+              }}
               tabIndex={zoom ? 0 : undefined} role="region" aria-label="Document preview">
               {media.kind === "image" ? (
-                <Image {...media.image} alt={media.image.alt} unoptimized loading="eager" />
+                failed ? <p role="status">Image unavailable. Try opening the full image.</p> :
+                  <Image {...media.image} alt={media.image.alt} unoptimized loading="eager" />
               ) : (
                 <iframe src={media.file + "#view=FitH"} title={media.alt} tabIndex={-1} />
               )}
             </div>
-            {media.kind === "image" && (
+            {media.kind === "image" && !failed && (
               <p className="zoom-hint">{zoom ? "Scroll inside the image to read it." : "Enlarge here or open the full image in a new tab."}</p>
             )}
             <div className="document-actions">
-              {media.kind === "image" && (
-                <button type="button" onClick={() => setZoom(!zoom)}>
+              {media.kind === "image" && !failed && (
+                <button type="button" aria-pressed={zoom} onClick={() => setZoom(!zoom)}>
                   {zoom ? "Fit image" : "Enlarge"}
                 </button>
               )}

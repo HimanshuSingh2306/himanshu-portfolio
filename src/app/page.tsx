@@ -133,7 +133,7 @@ export default function Home() {
         name={profile.name}
         items={["Home", ...sections.map((section) => section.name)]}
       />
-      <main id="main" className="wrap">
+      <main id="main" tabIndex={-1} className="wrap">
         <PageData />
         <section id="home" className="hero">
           <div>

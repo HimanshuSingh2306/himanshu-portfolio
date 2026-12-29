@@ -24,3 +24,5 @@ Vercel Hobby can use the Next.js framework preset, repository root, Node 24, npm
 Edit the home title and description in `src/content/seo.ts`. Identity and professional profiles come from `src/content/profile.ts`. Each published study in `src/content/projects.ts` has an `seo` block for its short title, description, artwork description and individual credit. See the [SEO and sharing guide](docs/search.md) for icons, image replacement, release tests and Search Console.
 
 Indexing is off by default. Copy `.env.example` to `.env.local` for local configuration. Leave `SITE_URL` blank until the canonical HTTPS origin is confirmed. Only after separate launch approval, set that origin and `ENABLE_INDEXING=true` in production and rebuild. Keep previews disabled. Never use the cloud preview address as the site URL.
+
+See the [security, accessibility and device checklist](docs/validation.md) before a release or document update.

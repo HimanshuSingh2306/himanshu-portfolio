@@ -50,7 +50,7 @@ export default async function Detail(props: Props) {
     ["Verified outcomes", study?.verifiedOutcomes],
   ] as const;
   return (
-    <main className="wrap detail">
+    <main className="wrap detail" aria-label={p.title}>
       {p.kind === "study" && <PageData project={p} />}
       <div className="bar">
         <Link prefetch={false} href="/#projects">← All projects</Link>
