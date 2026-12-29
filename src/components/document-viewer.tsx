@@ -14,6 +14,7 @@ export function DocumentViewer({ items, label = "View Certificate" }: {
   const dialog = useRef<HTMLDialogElement>(null);
   const trigger = useRef<HTMLButtonElement>(null);
   const titleId = useId();
+  const [zoom, setZoom] = useState(false);
   const [index, setIndex] = useState<number | null>(null);
   const current = index === null ? undefined : items[index];
   const media = current?.media;
@@ -39,6 +40,7 @@ export function DocumentViewer({ items, label = "View Certificate" }: {
         className="document-modal"
         aria-labelledby={titleId}
         onClose={() => {
+          setZoom(false);
           setIndex(null);
           trigger.current?.focus({ preventScroll: true });
         }}
@@ -68,18 +70,27 @@ export function DocumentViewer({ items, label = "View Certificate" }: {
 
             {group && (
               <select aria-label="Select certificate" value={index ?? 0}
-                onChange={event => setIndex(Number(event.target.value))}>
+                onChange={event => { setZoom(false); setIndex(Number(event.target.value)); }}>
                 {items.map((item, i) => <option key={item.title} value={i}>{i+1}. {item.title}</option>)}
               </select>
             )}
-            <div className="document-stage" key={current.title}>
+            <div className="document-stage" key={current.title} data-zoom={zoom}
+              tabIndex={zoom ? 0 : undefined} role="region" aria-label="Document preview">
               {media.kind === "image" ? (
                 <Image {...media.image} alt={media.image.alt} unoptimized loading="eager" />
               ) : (
                 <iframe src={media.file + "#view=FitH"} title={media.alt} tabIndex={-1} />
               )}
             </div>
+            {media.kind === "image" && (
+              <p className="zoom-hint">{zoom ? "Scroll inside the image to read it." : "Enlarge here or open the full image in a new tab."}</p>
+            )}
             <div className="document-actions">
+              {media.kind === "image" && (
+                <button type="button" onClick={() => setZoom(!zoom)}>
+                  {zoom ? "Fit image" : "Enlarge"}
+                </button>
+              )}
               <a target="_blank" rel="noopener noreferrer"
                 href={media.kind === "pdf" ? media.file : media.image.src}>
                 {media.kind === "pdf" ? "Open PDF" : "Open full size"} <ArrowUpRight size={16} aria-hidden />

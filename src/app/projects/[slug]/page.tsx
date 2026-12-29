@@ -8,6 +8,8 @@ import { Actions, Artwork, preview } from "@/components/projects";
 import { Entrance } from "@/components/navigation";
 import { ThemeToggle } from "@/components/theme-toggle";
 
+const metrics = ["MAE", "MSE", "RMSE", "R²"] as const;
+
 type Props = { params: Promise<{ slug: string }> };
 
 export function generateStaticParams() {
@@ -68,7 +70,7 @@ export default async function Detail(props: Props) {
             </>
           )}
         </div>
-        {!images?.length && <Artwork index={projects.indexOf(p)} />}
+        {!images?.length && <Artwork index={study?.artwork ?? projects.indexOf(p)} />}
       </div>
       {study && (
         <dl className="facts">
@@ -86,6 +88,12 @@ export default async function Detail(props: Props) {
           </div>
         </dl>
       )}
+      {study && (
+        <section className="ownership">
+          <h2>My contribution</h2>
+          <p>{study.contribution}</p>
+        </section>
+      )}
       {event && (
         <aside id="hackathon" className="honor">
           <Award aria-hidden />
@@ -101,12 +109,6 @@ export default async function Detail(props: Props) {
       {images?.map((image) => (
         <Image key={image.src} {...image} alt={image.alt} />
       ))}
-      {p.kind !== "title" && !prediction && !study?.workflow && (
-        <section>
-          <h2>Overview</h2>
-          <p>{p.summary}</p>
-        </section>
-      )}
       {pending && <p>Technology tags pending</p>}
       {sections.map(
         ([title, content]) =>
@@ -153,23 +155,25 @@ export default async function Detail(props: Props) {
               <p>{study.proposedArchitecture}</p>
             </section>
           )}
-          <section>
-            <h2>{prediction ? "Feature engineering & training" : "My contribution"}</h2>
-            <p>{study.contribution}</p>
-          </section>
           {prediction && (
             <>
+              <section>
+                <h2>Feature engineering &amp; training</h2>
+                <p>{prediction.training}</p>
+              </section>
               <section>
                 <h2>Model evaluation</h2>
                 <table className="scores">
                   <caption>Test results · Linear Regression selected</caption>
-                  <thead><tr>{["Model", "MAE", "MSE", "RMSE", "R²"].map(label =>
+                  <thead><tr>{["Model", ...metrics].map(label =>
                     <th key={label} scope="col">{label}</th>
                   )}</tr></thead>
                   <tbody>{prediction.results.map(row => (
                     <tr key={row.model}>
                       <th scope="row">{row.model}</th>
-                      <td>{row.mae}</td><td>{row.mse}</td><td>{row.rmse}</td><td>{row.r2}</td>
+                      {[row.mae, row.mse, row.rmse, row.r2].map((value, i) => (
+                        <td key={i}><span aria-hidden>{metrics[i]}</span>{value}</td>
+                      ))}
                     </tr>
                   ))}</tbody>
                 </table>

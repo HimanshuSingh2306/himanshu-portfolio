@@ -1,3 +1,4 @@
+import { CopyEmail } from "@/components/copy-email";
 import { ExperienceTimeline } from "@/components/experience";
 import { Skills, TimelineEntry } from "@/components/background";
 import { SocialLinks } from "@/components/social";
@@ -55,19 +56,7 @@ export default function Home() {
     {
       name: "About",
       title: "About me",
-      body: (
-        <div className="split">
-          <p className="intro">
-            {profile.bio ??
-              `I’m ${profile.name}, a Computer Science Engineering student at ${data.education[0]?.institution}. My interests span AI, machine learning, software development and web development.`}
-          </p>
-          <ul className="interests">
-            {profile.interests.map((i) => (
-              <li key={i}>{i}</li>
-            ))}
-          </ul>
-        </div>
-      ),
+      body: <p className="intro">{profile.bio}</p>,
     },
     {
       name: "Skills",
@@ -119,7 +108,10 @@ export default function Home() {
       title: "Get in touch",
       hide: !channels.length,
       body: channels.length ? (
-        <Profiles />
+        <>
+          {contact?.email && <CopyEmail email={contact.email} />}
+          <Profiles />
+        </>
       ) : (
         preview && <p>Contact details pending · Email, GitHub and LinkedIn</p>
       ),
@@ -133,28 +125,20 @@ export default function Home() {
       </a>
       <Navigation
         name={profile.name}
-        items={[
-          "Home",
-          ...sections
-            .map((s) => s.name)
-            .filter((n) => !["Skills", "Credentials"].includes(n)),
-        ]}
+        items={["Home", ...sections.map((section) => section.name)]}
       />
       <main id="main" className="wrap">
         <section id="home" className="hero">
           <div>
             <div className="eyebrow mono">
-              Portfolio {preview && " / Dev preview"}
+              {data.education[0]?.date} {preview && " / Dev preview"}
             </div>
             <h1>
               {profile.name}
               <span>.</span>
             </h1>
             <h2>{profile.role}</h2>
-            <p>
-              I’m exploring how artificial intelligence and machine learning can
-              shape the software we build.
-            </p>
+            <p>{profile.introduction}</p>
             <div className="actions">
               <a className="cta" href="#projects">
                 Explore My Work <ArrowDown size={18} />

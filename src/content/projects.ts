@@ -3,13 +3,57 @@ import type { Project } from "./models";
 export const projects: Project[] = [
   {
     kind: "study",
+    title: "Student Performance Prediction System",
+    slug: "student-performance-prediction-system",
+    category: "Machine Learning",
+    summary: "I used 6,607 student records to predict exam scores. My Linear Regression model achieved R² 0.7721 and MAE 0.4477 on the test set. I deployed it with Streamlit.",
+    technologies: ["Python", "NumPy", "Pandas", "Scikit-learn", "Jupyter Notebook", "Streamlit"],
+    github: "https://github.com/HimanshuSingh2306/1st_project",
+    // Add demo here after verifying the direct Streamlit URL.
+    study: {
+      artwork: 2,
+      subtitle: "From student data to an interactive score estimate",
+      status: "Completed & Deployed",
+      role: "Machine Learning Developer",
+      development: "Jupyter Notebook → Streamlit",
+      problem: "How closely can a model estimate a student’s examination score from study habits, past performance and learning conditions?",
+      proposedSolution: "I compared three regression models on the same held-out records, then deployed the model with the lowest prediction error.",
+      implementation: "During my AI and ML summer internship (22 May – 22 June 2026), I used a Kaggle dataset with 20 columns, including the target, Exam_Score. I filled missing teacher quality, parental education and distance values with Medium, High School and Near, respectively. I mapped ordered categories to numbers and used one-hot encoding for nominal features.",
+      contribution: "I prepared the dataset, trained the models and deployed the Streamlit app as an individual project at IIHMF, MNNIT Allahabad.",
+      prediction: {
+        training: "I created Study_Efficiency by multiplying study hours by attendance. I trained the models on 80% of the records, evaluated them on the remaining 20% and saved the selected model with Joblib.",
+        dataset: "6,607 records",
+        results: [
+          { model: "Linear Regression", mae: "0.4477", mse: "3.3309", rmse: "1.8251", r2: "0.7721" },
+          { model: "Random Forest Regressor", mae: "1.0804", mse: "4.8672", rmse: "2.2062", r2: "0.6670" },
+          { model: "XGBoost Regressor", mae: "0.9206", mse: "4.7942", rmse: "2.1896", r2: "0.6720" },
+        ],
+        application: "I turned the notebook model into a deployed Streamlit app. Users enter 19 inputs, including study hours, attendance, previous scores, sleep and access to resources. The app calculates study efficiency and displays an estimated exam score to two decimal places when the user selects Predict Score.",
+        screens: [
+          { src: "/projects/student-performance-prediction-system/5.png", width: 901, height: 617, alt: "Streamlit displays the predicted exam score below the Predict Score button." },
+          { src: "/projects/student-performance-prediction-system/2.png", width: 862, height: 826, alt: "Study hours, attendance and previous scores entered in the form." },
+          { src: "/projects/student-performance-prediction-system/3.png", width: 1020, height: 692, alt: "Additional inputs for physical activity, parental education and learning conditions." },
+          { src: "/projects/student-performance-prediction-system/4.png", width: 733, height: 693, alt: "Processed input values including calculated study efficiency." },
+          { src: "/projects/student-performance-prediction-system/1.png", width: 1037, height: 827, alt: "Initial form with confirmation that the model loaded successfully." },
+        ],
+      },
+      challenges: [
+        "The app must encode each input in the same order and format used during training.",
+        "Results reflect one dataset and one test split. Estimates may be less accurate for other student populations.",
+      ],
+      future: "Compare results across multiple splits, evaluate on independent school datasets and investigate which features contribute most to large errors.",
+    },
+  },
+  {
+    kind: "study",
     title: "KAIRO AI",
     slug: "kairo-ai",
     category: "AI · EdTech · Career Development",
     summary:
-      "An AI-integrated student workspace MVP designed to simplify academic guidance, document organization, internship discovery and career planning. Our three-member team developed it for the EVOLOTHON Hackathon.",
-    technologies: ["HTML5", "CSS3", "AI API Integration"],
+      "I built the landing page and feature previews for a student workspace. Our three-person team integrated an AI API for the MVP.",
+    technologies: ["HTML5", "CSS3", "Team AI API integration"],
     study: {
+      artwork: 0,
       subtitle: "AI-Powered Student Workspace",
       status: "Working MVP",
       role: "Frontend Developer",
@@ -68,9 +112,10 @@ export const projects: Project[] = [
     slug: "anvaya-healthcare",
     category: "Digital Healthcare",
     summary:
-      "A digital healthcare platform prototype exploring ABHA/ABDM integration, patient-controlled medical record access and hospital-managed report uploads. Our six-member team developed it for the Smart India Hackathon internal college round.",
+      "I contributed to the frontend and researched ABHA/ABDM integration for a proposed patient consent workflow in a six-person team.",
     technologies: [],
     study: {
+      artwork: 1,
       status: "Prototype",
       subtitle: "Consent-Based Digital Healthcare Platform",
       role: "Frontend Developer & Research Contributor",
@@ -133,47 +178,6 @@ export const projects: Project[] = [
       ],
       future:
         "Future work could test ABHA authentication in the ABDM Sandbox, implement controlled uploads and consent records, and evaluate FHIR exchange with authorized systems. Encryption, audit trails, mobile accessibility and independent security and compliance assessments would also be needed.",
-    },
-  },
-  {
-    kind: "study",
-    title: "Student Performance Prediction System",
-    slug: "student-performance-prediction-system",
-    category: "Machine Learning",
-    summary: "Predicting exam scores from 6,607 student records. Linear Regression achieved R² 0.7721 and MAE 0.4477 on the test set.",
-    technologies: ["Python", "NumPy", "Pandas", "Scikit-learn", "Jupyter Notebook", "Streamlit"],
-    github: "https://github.com/HimanshuSingh2306/1st_project",
-    // Add demo here after verifying the direct Streamlit URL.
-    study: {
-      subtitle: "From student data to an interactive score estimate",
-      status: "Completed & Deployed",
-      role: "Machine Learning Developer",
-      development: "Jupyter Notebook → Streamlit",
-      problem: "How closely can a model estimate a student’s examination score from study habits, past performance and learning conditions?",
-      proposedSolution: "I compared three regression models on the same held-out records, then deployed the model with the lowest prediction error.",
-      implementation: "For my individual project during the Artificial Intelligence and Machine Learning Summer Internship at IIHMF, MNNIT Allahabad (22 May – 22 June 2026), I used a Kaggle dataset with 20 columns, including the target, Exam_Score. I filled missing teacher quality, parental education and distance values with Medium, High School and Near, respectively. I mapped ordered categories to numbers and used one-hot encoding for nominal features.",
-      contribution: "I created Study_Efficiency by multiplying study hours by attendance. I trained the models on 80% of the records, evaluated them on the remaining 20% and saved the selected model with Joblib.",
-      prediction: {
-        dataset: "6,607 records",
-        results: [
-          { model: "Linear Regression", mae: "0.4477", mse: "3.3309", rmse: "1.8251", r2: "0.7721" },
-          { model: "Random Forest Regressor", mae: "1.0804", mse: "4.8672", rmse: "2.2062", r2: "0.6670" },
-          { model: "XGBoost Regressor", mae: "0.9206", mse: "4.7942", rmse: "2.1896", r2: "0.6720" },
-        ],
-        application: "I turned the notebook model into a deployed Streamlit app. Users enter 19 inputs, including study hours, attendance, previous scores, sleep and access to resources. The app calculates study efficiency and displays an estimated exam score to two decimal places when the user selects Predict Score.",
-        screens: [
-          { src: "/projects/student-performance-prediction-system/5.png", width: 901, height: 617, alt: "Streamlit displays the predicted exam score below the Predict Score button." },
-          { src: "/projects/student-performance-prediction-system/2.png", width: 862, height: 826, alt: "Study hours, attendance and previous scores entered in the form." },
-          { src: "/projects/student-performance-prediction-system/3.png", width: 1020, height: 692, alt: "Additional inputs for physical activity, parental education and learning conditions." },
-          { src: "/projects/student-performance-prediction-system/4.png", width: 733, height: 693, alt: "Processed input values including calculated study efficiency." },
-          { src: "/projects/student-performance-prediction-system/1.png", width: 1037, height: 827, alt: "Initial form with confirmation that the model loaded successfully." },
-        ],
-      },
-      challenges: [
-        "The app must encode each input in the same order and format used during training.",
-        "Results reflect one dataset and one test split. Estimates may be less accurate for other student populations.",
-      ],
-      future: "Compare results across multiple splits, evaluate on independent school datasets and investigate which features contribute most to large errors.",
     },
   },
 ];

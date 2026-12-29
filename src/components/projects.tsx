@@ -27,10 +27,10 @@ export function Actions({ project: p }: { project: Project }) {
                   width={18}
                   height={18}
                   unoptimized
-                  loading="eager"
+                  loading="lazy"
                 />
               )}
-              {t === "AI API Integration" && <Braces size={16} aria-hidden />}
+              {t === "Team AI API integration" && <Braces size={16} aria-hidden />}
               {t}
             </li>
           ))}
@@ -104,17 +104,23 @@ export function ProjectCard({
 }) {
   const study = p.kind === "study" ? p.study : undefined;
   const contribution = p.kind === "card" ? p.contribution : undefined;
+  const result = study?.prediction?.screens[0];
   const image = p.kind !== "title" && p.screenshots?.[0];
   return (
     <article className={study ? "project featured" : "project"}>
-      {image ? (
+      {result ? (
+        <figure className="result-cover">
+          <Image {...result} alt={result.alt} unoptimized />
+          <figcaption className="mono">Streamlit · Prediction result</figcaption>
+        </figure>
+      ) : image ? (
         <Image
           {...image}
           alt={image.alt}
           sizes="(max-width:760px) 90vw, (max-width:1050px) 50vw, 588px"
         />
       ) : (
-        <Artwork index={index} />
+        <Artwork index={study?.artwork ?? index} />
       )}
       <div className="pad">
         <span className="mono">
@@ -124,7 +130,7 @@ export function ProjectCard({
         <h3>{p.title}</h3>
         {study && (
           <>
-            <strong>{study.subtitle}</strong>
+
             <p className="role">
               {study.status} · {study.role}
               {study.workflow && (

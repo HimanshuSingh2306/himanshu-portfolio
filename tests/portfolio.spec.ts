@@ -25,7 +25,7 @@ for (const theme of ["dark", "light"]) {
         sections: Array.from(document.querySelectorAll("section")).every(
           (s) => s.scrollHeight <= s.clientHeight + 1,
         ),
-        images: Array.from(document.images).filter(i => !i.closest("details:not([open])")).every(
+        images: Array.from(document.images).filter(i => i.loading !== "lazy" || i.complete).every(
           (i) => i.complete && i.naturalWidth > 0,
         ),
         anchors: Array.from(
@@ -73,7 +73,7 @@ test("case study availability matches publication status", async ({
   await expect(page.locator(".project")).toHaveCount(3);
   if (preview) {
     await expect(page.locator(".pending")).toHaveCount(0);
-    await page.locator(".study").nth(2).click();
+    await page.locator(".study").first().click();
     await expect(
       page.getByRole("heading", { name: "Model evaluation" }),
     ).toBeVisible();
@@ -164,14 +164,20 @@ test("approved education, skills and project inventory", async ({
   await expect(page.locator("#education")).toContainText("Mathematics 98/100");
   await expect(page.locator(".skill")).toHaveCount(7);
   await expect(page.locator(".skill .tags li")).toHaveCount(39);
+  await page.locator(".skill img, .project img").evaluateAll(async images => {
+    for (const image of images) {
+      image.scrollIntoView({ block: "center" });
+      await (image as HTMLImageElement).decode();
+    }
+  });
   await expect(page.locator('img[src="/skills/cplusplus.webp"]')).toBeVisible();
   await expect(page.locator(".project h3")).toHaveText([
+    "Student Performance Prediction System",
     "KAIRO AI",
     "ANVAYA Healthcare",
-    "Student Performance Prediction System",
   ]);
   await expect(page.locator(".project .art small")).toHaveText(
-    Array(3).fill("Concept artwork"),
+    Array(2).fill("Concept artwork"),
   );
   for (const slug of ["student-expense-tracker", "android-java-firebase"]) {
     expect((await request.get("/projects/" + slug)).status()).toBe(404);
@@ -278,16 +284,17 @@ test("ANVAYA labels conceptual access and separates both consent outcomes", asyn
 
 test("prediction study shows repository results and original screens without a demo", async ({page}) => {
   await page.goto("/");
-  const card = page.locator(".project").last();
+  const card = page.locator(".project").first();
+  await expect(card.locator("img")).toHaveAttribute("src", "/projects/student-performance-prediction-system/5.png");
   await expect(card).toContainText("Completed & Deployed");
   await expect(card).toContainText("0.7721");
   await expect(card.locator(".resources a")).toHaveCount(1);
   await card.locator(".study").click();
   await expect(page.locator(".resources a")).toHaveAttribute("href", "https://github.com/HimanshuSingh2306/1st_project");
   await expect(page.locator(".scores tbody tr")).toHaveText([
-    "Linear Regression0.44773.33091.82510.7721",
-    "Random Forest Regressor1.08044.86722.20620.6670",
-    "XGBoost Regressor0.92064.79422.18960.6720",
+    "Linear RegressionMAE0.4477MSE3.3309RMSE1.8251R²0.7721",
+    "Random Forest RegressorMAE1.0804MSE4.8672RMSE2.2062R²0.6670",
+    "XGBoost RegressorMAE0.9206MSE4.7942RMSE2.1896R²0.6720",
   ]);
   await page.locator(".streamlit summary").press("Enter");
   const images = page.locator(".streamlit img");
@@ -325,9 +332,9 @@ test("training separates projects and keeps private documents hidden", async ({ 
   for (const summary of await entries.locator("summary").all()) {
     await summary.focus();
     await summary.press("Enter");
-    await expect(summary.locator("..").locator("ul")).toBeVisible();
+    await expect(summary.locator("..").locator(".points")).toBeVisible();
     await summary.press("Space");
-    await expect(summary.locator("..").locator("ul")).toBeHidden();
+    await expect(summary.locator("..").locator(".points")).toBeHidden();
     await summary.press("Enter");
   }
   for (const theme of ["dark", "light"]) {

@@ -10,25 +10,47 @@ export function Navigation({ items, name }: { items: string[]; name: string }) {
   const [open, setOpen] = useState(false);
   const button = useRef<HTMLButtonElement>(null);
   useEffect(() => {
+    // Short final sections can share the same scroll position.
+    let destination = location.hash.slice(1);
     const track = () => {
-      const current = items
-        .filter(
-          (item) =>
-            (document
-              .getElementById(item.toLowerCase())
-              ?.getBoundingClientRect().top ?? Infinity) <= 130,
-        )
-        .pop();
-      setActive(
-        window.scrollY + innerHeight >=
-          document.documentElement.scrollHeight - 2
-          ? items.at(-1)!
-          : (current ?? "Home"),
-      );
+      const bottom = scrollY + innerHeight >= document.documentElement.scrollHeight - 2;
+      const target = items.find(item => item.toLowerCase() === destination);
+      const top = document.getElementById(destination)?.getBoundingClientRect().top;
+      if (bottom && target && top !== undefined && top >= 0 && top < innerHeight) {
+        setActive(target);
+        return;
+      }
+      const current = items.filter(item =>
+        (document.getElementById(item.toLowerCase())?.getBoundingClientRect().top ?? Infinity) <= 130
+      ).pop();
+      setActive(bottom ? items.at(-1)! : current ?? "Home");
+    };
+    const followHash = () => {
+      destination = location.hash.slice(1);
+      track();
+    };
+    // Re-selecting the same anchor after manual scrolling fires no hashchange.
+    const repeatLink = (event: MouseEvent) => {
+      const link = event.target instanceof Element ? event.target.closest("a") : null;
+      if (link?.hash && link.href === location.href) followHash();
+    };
+    let lastY = scrollY;
+    const scroll = () => {
+      if (scrollY < lastY) destination = "";
+      lastY = scrollY;
+      track();
     };
     track();
-    window.addEventListener("scroll", track);
-    return () => window.removeEventListener("scroll", track);
+    document.addEventListener("click", repeatLink);
+    window.addEventListener("scroll", scroll);
+    window.addEventListener("hashchange", followHash);
+    window.addEventListener("resize", track);
+    return () => {
+      document.removeEventListener("click", repeatLink);
+      window.removeEventListener("scroll", scroll);
+      window.removeEventListener("hashchange", followHash);
+      window.removeEventListener("resize", track);
+    };
   }, [items]);
 
   return (

@@ -14,7 +14,6 @@ export function ExperienceTimeline({ entries, certificates }: {
 }) {
   return (
     <div className="training">
-      <p>Hands-on technical training and project work across machine learning, Generative AI, Android development and networking.</p>
       {entries.map(e => {
         const project = projects.find(p => p.slug === e.associatedProjectSlug && p.kind === "study");
         const associated = certificates.filter(c => c.experienceId === e.id && c.received);
@@ -39,13 +38,13 @@ export function ExperienceTimeline({ entries, certificates }: {
               {e.projectTitle && <p><strong>Internship project</strong> · {e.projectTitle}</p>}
               {e.achievement && <p>{e.achievement}</p>}
               {project && <Link href={"/projects/" + project.slug}>{project.title} →</Link>}
-              <ul className="tags">{e.technologies.map(t => <li key={t}>{t}</li>)}</ul>
               <div className="training-meta">
                 {e.stipend && <span>Stipend received · ₹{e.stipend.amount.toLocaleString("en-IN")}</span>}
                 {count > 0 && <span><BadgeCheck size={17} aria-hidden />{count === 1 ? "Completion certificate received" : count + " certificates received"}</span>}
               </div>
               <details>
                 <summary>{e.detailLabel}</summary>
+                <ul className="tags">{e.technologies.map(t => <li key={t}>{t}</li>)}</ul>
                 <ul className="points">
                   {[...e.responsibilities, ...e.outcomes ?? []].map(line => <li key={line}>{line}</li>)}
                 </ul>

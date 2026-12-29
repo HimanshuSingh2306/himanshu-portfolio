@@ -10,9 +10,9 @@ export type ImageAsset = {
 export interface Profile {
   name: string;
   role: string;
-  interests: string[];
+  introduction: string;
   portrait?: ImageAsset;
-  bio?: string;
+  bio: string;
   contact?: {
     email?: string;
     github?: Url;
@@ -30,7 +30,9 @@ interface CaseStudy {
   status: string;
   role: string;
   teamSize?: number;
+  artwork?: number;
   prediction?: {
+    training: string;
     dataset: string;
     results: { model: string; mae: string; mse: string; rmse: string; r2: string }[];
     application: string;

@@ -41,7 +41,7 @@ export function Skills({ groups }: { groups: Background["skills"] }) {
                       src={"/skills/" + icon + ".webp"}
                       alt=""
                       unoptimized
-                      loading="eager"
+                      loading="lazy"
                       width={20}
                       height={20}
                     />

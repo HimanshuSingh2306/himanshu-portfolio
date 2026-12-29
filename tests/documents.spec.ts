@@ -72,19 +72,19 @@ test("timeline and event shortcuts select the correct reviewed files", async ({p
     await select.selectOption(String(i-1));
     await expect(dialog.locator("img")).toHaveAttribute("src", "/certificates/" + files[`netcamp-${i}`]);
   }
-  await dialog.locator("button").click();
+  await dialog.getByRole("button", {name:"Close viewer"}).click();
   await actions.nth(1).click();
   await expect(dialog.locator("iframe")).toHaveAttribute("src", /ibm-generative/);
-  await dialog.locator("button").click();
+  await dialog.getByRole("button", {name:"Close viewer"}).click();
   await actions.last().click();
   await expect(dialog.locator("img")).toHaveAttribute("src", /mnnit-ai/);
-  await dialog.locator("button").click();
+  await dialog.getByRole("button", {name:"Close viewer"}).click();
   for (const [event,file] of [["VentureX",files.venturex],["UHack",files.uhack]] as const) {
     const entry=page.locator(".participation").filter({hasText:event});
     await entry.locator("summary").click();
     await entry.locator(".view-document").click();
     await expect(dialog.locator("img")).toHaveAttribute("src","/certificates/"+file);
-    await dialog.locator("button").click();
+    await dialog.getByRole("button", {name:"Close viewer"}).click();
   }
   const photo = page.locator(".event-photo img");
   await photo.scrollIntoViewIfNeeded();
@@ -112,7 +112,7 @@ for (const theme of ["dark", "light"]) {
           await expect(dialog.locator("img")).toHaveAttribute("src","/achievements/academic-appreciation-letter.webp");
           await expect(dialog.locator("img")).toHaveCSS("object-fit","contain");
         }
-        await dialog.locator("button").click();
+        await dialog.getByRole("button", {name:"Close viewer"}).click();
       }
     }
   });

@@ -23,6 +23,12 @@ npm test
 
 Playwright starts and stops the built app on loopback. Rebuild after changes before testing. For manual development use npm run dev on port 3000. Review keyboard focus, touch targets, saved theme after reload and text wrapping. Run the full accessibility and Lighthouse review on the completed UI in Phase 5.
 
+## Phase 5A checks
+
+Run the development server with `npm run dev -- --hostname 0.0.0.0 --port 3001`. In a second terminal run `PLAYWRIGHT_PREVIEW=http://localhost:3001 npm test` with the same Chromium setup. Use localhost for the development WebSocket. For a cloud preview, set CODEX_PREVIEW_HOST to the approved preview hostname before starting the server.
+
+Check Resume and Contact separately even when both anchors reach the bottom. Visit the same anchor again after scrolling up. Copy Email reads profile.contact.email and offers manual selection if clipboard access is blocked. Verify document zoom, keyboard scrolling and focus return. Compare the 39 skill entries and nine credentials after content changes. Recheck the single-page PDF separately when project order changes.
+
 ## Phase 3 review
 
 Run npm run dev to see the labelled development preview. This mode is selected exclusively by Next.js development mode. Abstract artwork marks missing screenshots. Empty sections are omitted from production. Use PLAYWRIGHT_PREVIEW=http://localhost:3000 npm test with the development server running to verify preview behavior. Leave PLAYWRIGHT_PREVIEW unset for production checks.
@@ -35,7 +41,7 @@ Edit src/content/background.ts to update scores, dates, skills and optional Basi
 
 ## Featured projects
 
-All three studies are published locally. Keep conceptual card covers separate from the original Streamlit screenshots in the prediction study. The numbered PNGs follow the source file timestamps in HimanshuSingh2306/1st_project at fb4f25a. Model results follow the evaluation table in that revision. To enable Live Demo, verify the direct Streamlit URL and add it as demo on the project in src/content/projects.ts. Update the link assertions and recheck the resume separately.
+All three studies are published locally. The prediction card uses prediction.screens[0] as its cover. Preserve the full result image. KAIRO and ANVAYA use labeled concept artwork. Each study retains its artwork index when the array is reordered. The numbered PNGs follow the source file timestamps in HimanshuSingh2306/1st_project at fb4f25a. Model results follow the evaluation table in that revision. To enable Live Demo, verify the direct Streamlit URL and add it as demo on the project in src/content/projects.ts. Update the link assertions and recheck the resume separately.
 
 ## Experience and certificates
 
