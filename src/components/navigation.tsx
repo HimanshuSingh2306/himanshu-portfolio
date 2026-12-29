@@ -3,7 +3,6 @@
 import { useEffect, useRef, useState } from "react";
 import { Menu, X } from "lucide-react";
 import { ThemeToggle } from "./theme-toggle";
-import { motion, useReducedMotion } from "motion/react";
 
 export function Navigation({ items, name }: { items: string[]; name: string }) {
   const [active, setActive] = useState("Home");
@@ -12,18 +11,27 @@ export function Navigation({ items, name }: { items: string[]; name: string }) {
   useEffect(() => {
     // Short final sections can share the same scroll position.
     let destination = location.hash.slice(1);
+    const sections = items.map(name => ({
+      name,
+      element: document.getElementById(name.toLowerCase()),
+    }));
     const track = () => {
       const bottom = scrollY + innerHeight >= document.documentElement.scrollHeight - 2;
-      const target = items.find(item => item.toLowerCase() === destination);
-      const top = document.getElementById(destination)?.getBoundingClientRect().top;
-      if (bottom && target && top !== undefined && top >= 0 && top < innerHeight) {
-        setActive(target);
+      if (bottom) {
+        const target = sections.find(section => section.element?.id === destination);
+        const top = target?.element?.getBoundingClientRect().top;
+        setActive(target && top !== undefined && top >= 0 && top < innerHeight
+          ? target.name
+          : items.at(-1) ?? "Home");
         return;
       }
-      const current = items.filter(item =>
-        (document.getElementById(item.toLowerCase())?.getBoundingClientRect().top ?? Infinity) <= 130
-      ).pop();
-      setActive(bottom ? items.at(-1)! : current ?? "Home");
+      // Stop at the first heading below the sticky navigation.
+      let current = "Home";
+      for (const { name, element } of sections) {
+        if (element && element.getBoundingClientRect().top > 130) break;
+        if (element) current = name;
+      }
+      setActive(current);
     };
     const followHash = () => {
       destination = location.hash.slice(1);
@@ -100,19 +108,5 @@ export function Navigation({ items, name }: { items: string[]; name: string }) {
         <ThemeToggle />
       </nav>
     </header>
-  );
-}
-
-export function Entrance({ children }: { children: React.ReactNode }) {
-  const reduce = useReducedMotion();
-  return (
-    <motion.div
-      initial={false}
-      whileInView={reduce ? undefined : { y: [10, 0], opacity: [0.8, 1] }}
-      viewport={{ once: true }}
-      transition={{ duration: 0.38 }}
-    >
-      {children}
-    </motion.div>
   );
 }

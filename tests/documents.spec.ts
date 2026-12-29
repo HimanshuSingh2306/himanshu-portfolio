@@ -93,27 +93,41 @@ test("timeline and event shortcuts select the correct reviewed files", async ({p
   await expect(photo).toHaveAttribute("loading","lazy");
 });
 
+// Isolate viewport changes so one slow PDF process cannot consume the next check's budget.
 for (const theme of ["dark", "light"]) {
-  test(theme+" responsive image and PDF viewer", async ({page}) => {
-    await page.goto("/", {waitUntil:"networkidle"});
-    if (theme==="light") await page.getByRole("button",{name:"Switch to light theme"}).click();
-    await page.locator("#credentials summary").first().click();
-    const dialog = page.getByRole("dialog");
-    for (const width of [320,390,768,1024,1440,1920]) {
-      await page.setViewportSize({width, height:width<400?650:900});
-      for (const action of ["#achievements .milestones .view-document",'[data-credential="pbel"] .view-document']) {
-        await page.locator(action).click();
-        await expect(dialog).toBeVisible();
-        expect(await dialog.evaluate(el => el.scrollWidth <= el.clientWidth+1 &&
-          el.getBoundingClientRect().bottom <= innerHeight+1 &&
-          el.getBoundingClientRect().width <= innerWidth &&
-          document.documentElement.scrollWidth <= innerWidth)).toBe(true);
-        if (action.startsWith("#achievements")) {
-          await expect(dialog.locator("img")).toHaveAttribute("src","/achievements/academic-appreciation-letter.webp");
-          await expect(dialog.locator("img")).toHaveCSS("object-fit","contain");
-        }
-        await dialog.getByRole("button", {name:"Close viewer"}).click();
+  for (const width of [320, 390, 768, 1024, 1440, 1920]) {
+    test(`${theme} image and PDF viewer at ${width}px`, async ({ page }) => {
+      await page.setViewportSize({ width, height: width < 400 ? 650 : 900 });
+      await page.goto("/", { waitUntil: "networkidle" });
+      if (theme === "light") {
+        await page.getByRole("button", { name: "Switch to light theme" }).click();
       }
-    }
-  });
+      await expect(page.locator("html")).toHaveAttribute("data-theme", theme);
+      await page.locator("#credentials summary").first().click();
+      const dialog = page.getByRole("dialog");
+      for (const selector of [".milestones .view-document", '[data-credential="pbel"] .view-document']) {
+        const trigger = page.locator(selector);
+        await trigger.click();
+        await expect(dialog).toBeVisible();
+        if (selector.startsWith(".milestones")) {
+          const image = dialog.locator("img");
+          await expect(image).toHaveAttribute("src", "/achievements/academic-appreciation-letter.webp");
+          await image.evaluate(el => (el as HTMLImageElement).decode());
+          await expect(image).toHaveCSS("object-fit", "contain");
+        } else {
+          await expect(dialog.locator("iframe")).toHaveAttribute("src", "/certificates/" + files.pbel + "#view=FitH");
+          await expect(dialog.getByText("Open PDF")).toBeVisible();
+        }
+        expect(await dialog.evaluate(el =>
+          el.scrollWidth <= el.clientWidth + 1 &&
+          el.getBoundingClientRect().bottom <= innerHeight + 1 &&
+          el.getBoundingClientRect().width <= innerWidth &&
+          document.documentElement.scrollWidth <= innerWidth
+        )).toBe(true);
+        await dialog.getByRole("button", { name: "Close viewer" }).click();
+        await expect(dialog).toHaveCount(0);
+        await expect(trigger).toBeFocused();
+      }
+    });
+  }
 }

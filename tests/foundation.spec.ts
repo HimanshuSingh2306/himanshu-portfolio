@@ -14,7 +14,7 @@ test("production home loads both local fonts and fits small screens", async ({ p
     return Array.from(document.fonts).filter(f => f.status === "loaded").map(f => f.family);
   });
   expect(fonts.join()).toContain("Manrope");
-  expect(fonts.join()).toContain("IBM Plex Mono");
+  expect(fonts.join().replaceAll(" ", "")).toContain("IBMPlexMono");
   for (const width of [320, 390, 768, 1024, 1440]) {
     await page.setViewportSize({ width, height: 800 });
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
@@ -35,4 +35,20 @@ test("dark default and keyboard theme changes persist across reloads", async ({ 
   await expect(toggle).toBeVisible();
   await page.reload();
   await expect(body).toHaveCSS("background-color", "rgb(12, 16, 20)");
+});
+
+test("section entrances respect reduced motion and never hide content", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("/", { waitUntil: "networkidle" });
+  const first = page.locator("#projects [data-entrance]");
+  await first.scrollIntoViewIfNeeded();
+  await expect(first).toHaveClass(/entered/);
+  await expect(first).toHaveCSS("animation-name", "none");
+  await expect(first).toHaveCSS("opacity", "1");
+
+  await page.emulateMedia({ reducedMotion: "no-preference" });
+  const skills = page.locator("#skills [data-entrance]");
+  await skills.evaluate(el => el.scrollIntoView({ behavior: "instant" }));
+  await expect(skills).toHaveCSS("animation-name", "section-enter");
+  await expect(skills).toHaveCSS("animation-duration", "0.38s");
 });

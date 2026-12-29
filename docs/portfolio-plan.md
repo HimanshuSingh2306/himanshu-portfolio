@@ -14,7 +14,7 @@ Treat the site as a curated engineering notebook. A narrow margin carries sectio
 - Default dark palette uses canvas #0C1014, panels #151B22, primary text #F4F6F8, secondary text #B1BCC8, decorative rules #303944 and mint #83F5C2. Use canvas text on mint buttons and mint focus rings on dark surfaces. Reserve mint for actions and small highlights.
 - Required light palette uses #F8FAF9, #FFFFFF, #111820, #485864 and #006747 for canvas, panels, text, secondary text and accent. Use white button text. Default to dark and persist explicit preferences across reloads. Verify contrast for each pairing.
 - Use locally hosted, licensed fonts via Fontsource npm packages. Use Manrope for headings and body, IBM Plex Mono for labels and indices. Scale the name from 52px to 112px with a narrow-screen fallback. Use 16–18px body text, 1.6 line height, 65-character lines and 13px labels.
-- Use 160–220ms color transitions and a small arrow shift on hover or focus. Use Motion for restrained route entrances only when detail pages exist. Keep content visible without animation. Disable smooth scrolling and movement under reduced motion. Avoid autoplay, typing effects and scroll interception.
+- Use 160–220ms color transitions and a small arrow shift on hover or focus. Use CSS and a shared IntersectionObserver for one-time section entrances. Keep content visible without animation. Disable smooth scrolling and movement under reduced motion. Avoid autoplay, typing effects and scroll interception.
 
 ## Page composition and publication rules
 
@@ -54,7 +54,7 @@ Remove student IDs, private addresses, sensitive QR codes and third-party data f
 
 ## Architecture
 
-Use stable compatible Next.js App Router, strict TypeScript, Tailwind CSS, Motion and Lucide React. Pin a supported Node LTS and commit the npm lockfile. Prefer statically generated Server Components with small client components for interactions. No database, paid API, analytics or persistent application server is required.
+Use stable compatible Next.js App Router, strict TypeScript, Tailwind CSS and Lucide React. Pin a supported Node LTS and commit the npm lockfile. Prefer statically generated Server Components with small client components for interactions. No database, paid API, analytics or persistent application server is required.
 
 - `src/app/` contains layout, home, global tokens, favicon, social image, robots and sitemap. Add `projects/[slug]/page.tsx` with static parameters for approved case studies only. Return 404 for unknown slugs.
 - `src/content/` contains typed profile, skills, projects, education, experience, achievements, certifications and resume records. Distinguish title-only entries from case studies with a discriminated union. Use stable slugs and derive navigation, routes and sitemap from the same published data.

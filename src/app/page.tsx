@@ -7,7 +7,8 @@ import { ArrowDown, ArrowUp, FileDown, FileText, Award } from "lucide-react";
 import { profile } from "@/content/profile";
 import { background as data } from "@/content/background";
 import { projects } from "@/content/projects";
-import { Navigation, Entrance } from "@/components/navigation";
+import { SectionEntrances } from "@/components/section-entrances";
+import { Navigation } from "@/components/navigation";
 import { Blueprint } from "@/components/blueprint";
 import { ProjectCard, preview } from "@/components/projects";
 import { Milestones, Learning } from "@/components/recognition";
@@ -164,19 +165,20 @@ export default function Home() {
             )}
           </div>
         </section>
+        <SectionEntrances />
         {sections.map(({ name, title, body }, i) => (
           <section
             className="portfolio-section"
             id={name.toLowerCase()}
             key={name}
           >
-            <Entrance>
+            <div data-entrance="">
               <div className="heading">
                 <span className="mono">/ 0{i + 1}</span>
                 <h2>{title}</h2>
               </div>
               {body}
-            </Entrance>
+            </div>
           </section>
         ))}
       </main>

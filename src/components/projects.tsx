@@ -110,7 +110,11 @@ export function ProjectCard({
     <article className={study ? "project featured" : "project"}>
       {result ? (
         <figure className="result-cover">
-          <Image {...result} alt={result.alt} unoptimized />
+          <Image
+            {...result}
+            alt={result.alt}
+            sizes="(max-width: 508px) calc(100vw - 68px), (max-width: 760px) 440px, (max-width: 1340px) 33vw, 440px"
+          />
           <figcaption className="mono">Streamlit · Prediction result</figcaption>
         </figure>
       ) : image ? (

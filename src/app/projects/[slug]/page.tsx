@@ -5,7 +5,7 @@ import { Award } from "lucide-react";
 import { notFound } from "next/navigation";
 import { projects } from "@/content/projects";
 import { Actions, Artwork, preview } from "@/components/projects";
-import { Entrance } from "@/components/navigation";
+import { SectionEntrances } from "@/components/section-entrances";
 import { ThemeToggle } from "@/components/theme-toggle";
 
 const metrics = ["MAE", "MSE", "RMSE", "R²"] as const;
@@ -52,7 +52,7 @@ export default async function Detail(props: Props) {
   return (
     <main className="wrap detail">
       <div className="bar">
-        <Link href="/#projects">← All projects</Link>
+        <Link prefetch={false} href="/#projects">← All projects</Link>
         <ThemeToggle />
       </div>
       <div className="case-hero">
@@ -134,7 +134,8 @@ export default async function Detail(props: Props) {
             <Actions project={p} />
             <p>{study.implementation}</p>
             {study.modules && (
-              <Entrance>
+              <div data-entrance="">
+                <SectionEntrances />
                 {study.workflow && <h3>Proposed features by role</h3>}
                 <div className="modules">
                   {study.modules.map((m) => (
@@ -145,7 +146,7 @@ export default async function Detail(props: Props) {
                     </article>
                   ))}
                 </div>
-              </Entrance>
+              </div>
             )}
           </section>
           {study.workflow === "patient-consent" && <ConsentFlow />}

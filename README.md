@@ -1,6 +1,6 @@
 # Himanshu Singh — Project Index
 
-Phase 5A prioritizes project evidence and mobile access. See the [approved plan](docs/portfolio-plan.md) and [development guide](docs/development.md).
+The portfolio uses static pages, local fonts and on-demand document viewing. See the [approved plan](docs/portfolio-plan.md) and [development guide](docs/development.md).
 
 ## Run locally
 

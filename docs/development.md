@@ -62,3 +62,13 @@ Document review means inspection of supplied evidence and does not imply indepen
 The explicit allowlist in src/content/approved-assets.ts maps credential IDs to sanitized media. The letter and campus image belong to achievements. Certification visibility controls the UI only. Files inside public are directly accessible, so remove the file as well as the metadata when withdrawing an asset.
 
 Use lossless WebP with the approved pixel dimensions, descriptive alternative text and no metadata. Compare decoded pixels to the approved copy. For PDFs, verify the exact reviewed bytes and check for links, attachments, metadata and identifiers. Never copy review archives into public. The native dialog mounts a single requested file, offers full size for images and an open/download fallback for PDFs, and restores keyboard focus. Test each association in tests/documents.spec.ts.
+
+## Phase 5B performance checks
+
+Use a production build for measurements. Start with `npm run build` and `npm start -- --hostname 127.0.0.1 --port 3100`. With the same Chrome and Lighthouse versions, run each route three times sequentially using Lighthouse's default mobile settings and its desktop preset. Keep browser storage reset enabled. Compare per-metric medians, individual samples and network request lists. Run other browser suites separately to avoid distorting CPU timings. These are simulated lab runs. Field Core Web Vitals require user traffic.
+
+- The layout loads the two existing Fontsource Latin WOFF2 files through next/font/local. Keep each weight declared once. Duplicating @font-face rules or adding manual preload links can create extra downloads.
+- The lead project uses the first prediction screen and responsive Next Image sizes. Keep the sizes aligned with the CSS gutters and 440px maximum width. Preserve original PNGs for full-size links. Sanitized credentials are requested only when opened. Never preload a certificate, campus photo or resume.
+- The top project return link skips speculative homepage downloads. The final link still supports normal prefetching near the end of the study.
+- SectionEntrances observes server-rendered data-entrance elements once per page. The CSS animation uses only opacity and transform when motion is allowed. Keep the content visible by default.
+- Each viewer test owns one viewport and theme. Wait for the dialog to close and focus to return before opening another file. A single slow PDF process should be diagnosable without relaxing the timeout for every test.

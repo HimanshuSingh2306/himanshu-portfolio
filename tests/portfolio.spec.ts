@@ -285,7 +285,13 @@ test("ANVAYA labels conceptual access and separates both consent outcomes", asyn
 test("prediction study shows repository results and original screens without a demo", async ({page}) => {
   await page.goto("/");
   const card = page.locator(".project").first();
-  await expect(card.locator("img")).toHaveAttribute("src", "/projects/student-performance-prediction-system/5.png");
+  const result = card.locator("img");
+  await expect(result).toHaveAttribute("loading", "lazy");
+  await expect(result).toHaveAttribute("srcset", /[0-9]+w/);
+  const source = await result.getAttribute("src");
+  expect(new URL(source!, page.url()).searchParams.get("url")).toBe(
+    "/projects/student-performance-prediction-system/5.png",
+  );
   await expect(card).toContainText("Completed & Deployed");
   await expect(card).toContainText("0.7721");
   await expect(card.locator(".resources a")).toHaveCount(1);
