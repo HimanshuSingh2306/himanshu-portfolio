@@ -33,4 +33,6 @@ For a project detail page, change the project kind to study and supply the field
 
 Edit src/content/background.ts to update scores, dates, skills and optional Basic or Learning labels. The icon field is the filename without the extension in public/skills. The 64px WebP logos are rendered from Devicon 2.18.0 original SVGs. See public/skills/devicon-license.txt. Text-only tags are supported. Update the resume separately and verify its selectable text, page count, privacy and contact links.
 
-The three approved projects use concept covers until the owner provides screenshots. Keep detailed claims unpublished until Batch 3 approval.
+## Featured projects
+
+All three studies are published locally. Keep conceptual card covers separate from the original Streamlit screenshots in the prediction study. The numbered PNGs follow the source file timestamps in HimanshuSingh2306/1st_project at fb4f25a. Model results follow the evaluation table in that revision. To enable Live Demo, verify the direct Streamlit URL and add it as demo on the project in src/content/projects.ts. Update the link assertions and recheck the resume separately.

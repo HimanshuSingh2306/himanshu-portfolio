@@ -136,8 +136,44 @@ export const projects: Project[] = [
     },
   },
   {
-    kind: "title",
+    kind: "study",
     title: "Student Performance Prediction System",
-    slug: "student-performance-prediction",
+    slug: "student-performance-prediction-system",
+    category: "Machine Learning",
+    summary: "Predicting exam scores from 6,607 student records. Linear Regression achieved R² 0.7721 and MAE 0.4477 on the test set.",
+    technologies: ["Python", "NumPy", "Pandas", "Scikit-learn", "Jupyter Notebook", "Streamlit"],
+    github: "https://github.com/HimanshuSingh2306/1st_project",
+    // Add demo here after verifying the direct Streamlit URL.
+    study: {
+      subtitle: "From student data to an interactive score estimate",
+      status: "Completed & Deployed",
+      role: "Machine Learning Developer",
+      development: "Jupyter Notebook → Streamlit",
+      problem: "How closely can a model estimate a student’s examination score from study habits, past performance and learning conditions?",
+      proposedSolution: "I compared three regression models on the same held-out records, then deployed the model with the lowest prediction error.",
+      implementation: "The dataset contains 20 columns, including the target, Exam_Score. I filled missing teacher quality, parental education and distance values with Medium, High School and Near, respectively. I mapped ordered categories to numbers and used one-hot encoding for nominal features.",
+      contribution: "I created Study_Efficiency by multiplying study hours by attendance. I trained the models on 80% of the records, evaluated them on the remaining 20% and saved the selected model with Joblib.",
+      prediction: {
+        dataset: "6,607 records",
+        results: [
+          { model: "Linear Regression", mae: "0.4477", mse: "3.3309", rmse: "1.8251", r2: "0.7721" },
+          { model: "Random Forest Regressor", mae: "1.0804", mse: "4.8672", rmse: "2.2062", r2: "0.6670" },
+          { model: "XGBoost Regressor", mae: "0.9206", mse: "4.7942", rmse: "2.1896", r2: "0.6720" },
+        ],
+        application: "I turned the notebook model into a deployed Streamlit app. Users enter 19 inputs, including study hours, attendance, previous scores, sleep and access to resources. The app calculates study efficiency and displays an estimated exam score to two decimal places when the user selects Predict Score.",
+        screens: [
+          { src: "/projects/student-performance-prediction-system/5.png", width: 901, height: 617, alt: "Streamlit displays the predicted exam score below the Predict Score button." },
+          { src: "/projects/student-performance-prediction-system/2.png", width: 862, height: 826, alt: "Study hours, attendance and previous scores entered in the form." },
+          { src: "/projects/student-performance-prediction-system/3.png", width: 1020, height: 692, alt: "Additional inputs for physical activity, parental education and learning conditions." },
+          { src: "/projects/student-performance-prediction-system/4.png", width: 733, height: 693, alt: "Processed input values including calculated study efficiency." },
+          { src: "/projects/student-performance-prediction-system/1.png", width: 1037, height: 827, alt: "Initial form with confirmation that the model loaded successfully." },
+        ],
+      },
+      challenges: [
+        "The app must encode each input in the same order and format used during training.",
+        "Results reflect one dataset and one test split. Estimates may be less accurate for other student populations.",
+      ],
+      future: "Compare results across multiple splits, evaluate on independent school datasets and investigate which features contribute most to large errors.",
+    },
   },
 ];

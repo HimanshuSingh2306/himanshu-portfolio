@@ -29,7 +29,13 @@ interface CaseStudy {
   subtitle: string;
   status: string;
   role: string;
-  teamSize: number;
+  teamSize?: number;
+  prediction?: {
+    dataset: string;
+    results: { model: string; mae: string; mse: string; rmse: string; r2: string }[];
+    application: string;
+    screens: [ImageAsset, ...ImageAsset[]];
+  };
   development: string;
   event?: { name: string; distinction: string; location: string };
   modules?: { name: string; format: string; purpose: string }[];

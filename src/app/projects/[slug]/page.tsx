@@ -35,12 +35,13 @@ export default async function Detail(props: Props) {
   const p = await getProject(props);
   const study = p.kind === "study" ? p.study : undefined;
   const images = p.kind !== "title" ? p.screenshots : undefined;
+  const prediction = study?.prediction;
   const event = study?.event;
   const pending = !study && preview;
   const sections = [
     ["Problem statement", study?.problem],
     [
-      study?.workflow ? "Overview & proposed solution" : "Proposed solution",
+      prediction ? "Approach" : study?.workflow ? "Overview & proposed solution" : "Proposed solution",
       study?.proposedSolution,
     ],
     ["Technical architecture", study?.architecture],
@@ -76,8 +77,8 @@ export default async function Detail(props: Props) {
             <dd>{study.role}</dd>
           </div>
           <div>
-            <dt>Team</dt>
-            <dd>{study.teamSize} members</dd>
+            <dt>{prediction ? "Dataset" : "Team"}</dt>
+            <dd>{prediction?.dataset ?? study.teamSize + " members"}</dd>
           </div>
           <div>
             <dt>Development</dt>
@@ -100,7 +101,7 @@ export default async function Detail(props: Props) {
       {images?.map((image) => (
         <Image key={image.src} {...image} alt={image.alt} />
       ))}
-      {p.kind !== "title" && !study?.workflow && (
+      {p.kind !== "title" && !prediction && !study?.workflow && (
         <section>
           <h2>Overview</h2>
           <p>{p.summary}</p>
@@ -124,7 +125,7 @@ export default async function Detail(props: Props) {
         <>
           <section>
             <h2>
-              {study.workflow
+              {prediction ? "Dataset & preprocessing" : study.workflow
                 ? "Prototype scope"
                 : "Implementation & technology"}
             </h2>
@@ -153,11 +154,48 @@ export default async function Detail(props: Props) {
             </section>
           )}
           <section>
-            <h2>My contribution</h2>
+            <h2>{prediction ? "Feature engineering & training" : "My contribution"}</h2>
             <p>{study.contribution}</p>
           </section>
+          {prediction && (
+            <>
+              <section>
+                <h2>Model evaluation</h2>
+                <table className="scores">
+                  <caption>Test results · Linear Regression selected</caption>
+                  <thead><tr>{["Model", "MAE", "MSE", "RMSE", "R²"].map(label =>
+                    <th key={label} scope="col">{label}</th>
+                  )}</tr></thead>
+                  <tbody>{prediction.results.map(row => (
+                    <tr key={row.model}>
+                      <th scope="row">{row.model}</th>
+                      <td>{row.mae}</td><td>{row.mse}</td><td>{row.rmse}</td><td>{row.r2}</td>
+                    </tr>
+                  ))}</tbody>
+                </table>
+                <p>Linear Regression had the highest R² and the lowest mean absolute error. Its predictions differed from the recorded scores by about 0.45 points on average.</p>
+              </section>
+              <section className="streamlit">
+                <h2>Streamlit application</h2>
+                <p>{prediction.application}</p>
+                <a href={prediction.screens[0].src}>
+                  <Image {...prediction.screens[0]} alt={prediction.screens[0].alt} sizes="(max-width: 760px) 90vw, 660px" />
+                </a>
+                <details>
+                  <summary>Explore the input form and processed values</summary>
+                  <div className="modules">
+                    {prediction.screens.slice(1).map(image => (
+                      <a href={image.src} key={image.src}>
+                        <Image {...image} alt={image.alt} sizes="(max-width: 760px) 90vw, 420px" />
+                      </a>
+                    ))}
+                  </div>
+                </details>
+              </section>
+            </>
+          )}
           {[
-            { title: "Development challenges", lines: study.challenges },
+            { title: prediction ? "Challenges & limitations" : "Development challenges", lines: study.challenges },
             { title: "What I learned", lines: study.lessons },
           ].map(({ title, lines }) =>
             lines?.length ? (

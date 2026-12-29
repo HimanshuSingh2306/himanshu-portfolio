@@ -75,7 +75,7 @@ test("case study availability matches publication status", async ({
     await expect(page.locator(".pending")).toHaveCount(2);
     await page.locator(".study").nth(2).click();
     await expect(
-      page.getByRole("heading", { name: "Technical architecture" }),
+      page.getByRole("heading", { name: "Model evaluation" }),
     ).toBeVisible();
     await page.getByText("← All projects").click();
     await expect(page).toHaveURL(/#projects$/);
@@ -85,8 +85,8 @@ test("case study availability matches publication status", async ({
     );
     await expect(page.locator(".pending,#experience")).toHaveCount(0);
     expect(
-      (await request.get("/projects/student-performance-prediction")).status(),
-    ).toBe(404);
+      (await request.get("/projects/student-performance-prediction-system")).status(),
+    ).toBe(200);
   }
 });
 
@@ -274,4 +274,36 @@ test("ANVAYA labels conceptual access and separates both consent outcomes", asyn
   await page.getByText("← All projects").click();
   await expect(page).toHaveURL(/#projects$/);
   expect(errors).toEqual([]);
+});
+
+test("prediction study shows repository results and original screens without a demo", async ({page}) => {
+  await page.goto("/");
+  const card = page.locator(".project").last();
+  await expect(card).toContainText("Completed & Deployed");
+  await expect(card).toContainText("0.7721");
+  await expect(card.locator(".resources a")).toHaveCount(1);
+  await card.locator(".study").click();
+  await expect(page.locator(".resources a")).toHaveAttribute("href", "https://github.com/HimanshuSingh2306/1st_project");
+  await expect(page.locator(".scores tbody tr")).toHaveText([
+    "Linear Regression0.44773.33091.82510.7721",
+    "Random Forest Regressor1.08044.86722.20620.6670",
+    "XGBoost Regressor0.92064.79422.18960.6720",
+  ]);
+  await page.locator(".streamlit summary").press("Enter");
+  const images = page.locator(".streamlit img");
+  await expect(images).toHaveCount(5);
+  for (const image of await images.all()) {
+    await image.scrollIntoViewIfNeeded();
+    await expect(image).toHaveJSProperty("complete", true);
+    expect(await image.evaluate(el => (el as HTMLImageElement).naturalWidth)).toBeGreaterThan(0);
+  }
+  for (const theme of ["dark","light"]) {
+    if (theme === "light") await page.getByRole("button", {name:"Switch to light theme"}).click();
+    await expect(page.locator("html")).toHaveAttribute("data-theme",theme);
+    for (const width of [320,390,768,1024,1440]) {
+      await page.setViewportSize({width,height:850});
+      expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth &&
+        Array.from(document.querySelectorAll(".scores,.scores td,.scores th,.streamlit")).every(el => el.scrollWidth <= el.clientWidth+1)),String(width)).toBeTruthy();
+    }
+  }
 });
