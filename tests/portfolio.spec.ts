@@ -73,7 +73,7 @@ test("case study availability matches publication status", async ({
   await expect(page.locator(".project")).toHaveCount(3);
   if (preview) {
     await expect(page.locator(".pending")).toHaveCount(2);
-    await page.locator(".study").first().click();
+    await page.locator(".study").nth(1).click();
     await expect(
       page.getByRole("heading", { name: "Technical architecture" }),
     ).toBeVisible();
@@ -83,8 +83,10 @@ test("case study availability matches publication status", async ({
     await expect(page.locator("body")).not.toContainText(
       /placeholder|pending|dev preview|preview layout/i,
     );
-    await expect(page.locator(".study,.pending,#experience")).toHaveCount(0);
-    expect((await request.get("/projects/kairo-ai")).status()).toBe(404);
+    await expect(page.locator(".pending,#experience")).toHaveCount(0);
+    expect((await request.get("/projects/anvaya-healthcare")).status()).toBe(
+      404,
+    );
   }
 });
 
@@ -179,4 +181,46 @@ test("approved education, skills and project inventory", async ({
     .evaluateAll((links) => links.map((a) => a.getAttribute("href")!))) {
     expect((await request.get(href)).status(), href).toBe(200);
   }
+});
+
+test("KAIRO AI study separates the team MVP from frontend previews", async ({
+  page,
+}) => {
+  const errors: string[] = [];
+  page.on("pageerror", (e) => errors.push(e.message));
+  page.on("console", (m) => {
+    if (m.type() === "error") errors.push(m.text());
+  });
+  await page.goto("/", { waitUntil: "networkidle" });
+  await page
+    .getByRole("link", { name: "View Case Study for KAIRO AI" })
+    .click();
+  await expect(page).toHaveURL(/projects\/kairo-ai$/);
+  await expect(page.locator(".case-hero")).toContainText("Working MVP");
+  await expect(page.locator(".facts")).toContainText("DevelopmentJune 2026");
+  await expect(page.locator("#hackathon")).toContainText(
+    "EVOLOTHON Grand Finale Participant",
+  );
+  await expect(page.locator("#hackathon")).not.toContainText("2026");
+  await expect(page.locator(".modules article")).toHaveCount(4);
+  await expect(page.locator("main")).toContainText(
+    "Our team integrated an AI API",
+  );
+  await expect(page.locator("main")).not.toContainText(
+    /pending|GitHub|Live demo/i,
+  );
+  for (const theme of ["dark", "light"]) {
+    if (theme === "light")
+      await page.getByRole("button", { name: "Switch to light theme" }).click();
+    await expect(page.locator("html")).toHaveAttribute("data-theme", theme);
+    for (const width of [320, 390, 768, 1024, 1440, 1920]) {
+      await page.setViewportSize({ width, height: 840 });
+      expect(
+        await page.evaluate(() => document.documentElement.scrollWidth),
+      ).toBeLessThanOrEqual(width);
+    }
+  }
+  await page.getByText("Back to projects").click();
+  await expect(page).toHaveURL(/#projects$/);
+  expect(errors).toEqual([]);
 });

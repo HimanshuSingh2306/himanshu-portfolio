@@ -22,6 +22,14 @@ export interface Profile {
 }
 
 interface CaseStudy {
+  subtitle: string;
+  status: string;
+  role: string;
+  teamSize: number;
+  development: string;
+  event?: { name: string; distinction: string; location: string };
+  modules?: { name: string; format: string; purpose: string }[];
+  future?: string;
   architecture?: string;
   lessons?: string[];
   problem: string;

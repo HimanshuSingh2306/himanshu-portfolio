@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowUpRight } from "lucide-react";
+import { ArrowUpRight, Award, Braces } from "lucide-react";
 import type { Project } from "@/content/models";
 
 export const preview = process.env.NODE_ENV === "development";
@@ -12,7 +12,20 @@ export function Actions({ project: p }: { project: Project }) {
       {p.technologies.length > 0 && (
         <ul className="tags">
           {p.technologies.map((t) => (
-            <li key={t}>{t}</li>
+            <li key={t}>
+              {(t === "HTML5" || t === "CSS3") && (
+                <Image
+                  src={"/skills/" + t.toLowerCase() + ".webp"}
+                  alt=""
+                  width={18}
+                  height={18}
+                  unoptimized
+                  loading="eager"
+                />
+              )}
+              {t === "AI API Integration" && <Braces size={16} aria-hidden />}
+              {t}
+            </li>
           ))}
         </ul>
       )}
@@ -82,15 +95,11 @@ export function ProjectCard({
   project: Project;
   index: number;
 }) {
-  const contribution =
-    p.kind === "study"
-      ? p.study.contribution
-      : p.kind === "card"
-        ? p.contribution
-        : undefined;
+  const study = p.kind === "study" ? p.study : undefined;
+  const contribution = p.kind === "card" ? p.contribution : undefined;
   const image = p.kind !== "title" && p.screenshots?.[0];
   return (
-    <article className="project">
+    <article className={study ? "project featured" : "project"}>
       {image ? (
         <Image
           {...image}
@@ -106,6 +115,14 @@ export function ProjectCard({
           {p.kind !== "title" && p.category ? p.category : "Project"}
         </span>
         <h3>{p.title}</h3>
+        {study && (
+          <>
+            <strong>{study.subtitle}</strong>
+            <p className="role">
+              {study.status} · {study.role}
+            </p>
+          </>
+        )}
         {p.kind !== "title" && (
           <>
             <p>{p.summary}</p>
@@ -115,19 +132,25 @@ export function ProjectCard({
               </p>
             )}
             <Actions project={p} />
+            {study?.event && (
+              <p className="honor">
+                <Award size={18} aria-hidden />
+                {study.event.name} {study.event.distinction}
+              </p>
+            )}
           </>
         )}
         {(p.kind === "study" || preview) && (
           <Link
             aria-label={
-              (p.kind === "study" ? "Case study" : "Preview layout") +
+              (p.kind === "study" ? "View Case Study" : "Preview layout") +
               " for " +
               p.title
             }
             className="study"
             href={"/projects/" + p.slug}
           >
-            {p.kind === "study" ? "Case study" : "Preview layout"}{" "}
+            {p.kind === "study" ? "View Case Study" : "Preview layout"}{" "}
             <ArrowUpRight size={17} />
           </Link>
         )}

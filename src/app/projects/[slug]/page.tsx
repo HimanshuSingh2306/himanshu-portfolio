@@ -1,9 +1,13 @@
 import Link from "next/link";
 import Image from "next/image";
+import { Award } from "lucide-react";
 import { notFound } from "next/navigation";
 import { projects } from "@/content/projects";
 import { Actions, Artwork, preview } from "@/components/projects";
+import { Entrance } from "@/components/navigation";
 import { ThemeToggle } from "@/components/theme-toggle";
+
+type Props = { params: Promise<{ slug: string }> };
 
 export function generateStaticParams() {
   return projects
@@ -11,26 +15,32 @@ export function generateStaticParams() {
     .map(({ slug }) => ({ slug }));
 }
 
-export default async function Detail({
-  params,
-}: {
-  params: Promise<{ slug: string }>;
-}) {
+async function getProject({ params }: Props) {
   const { slug } = await params;
   const p = projects.find((item) => item.slug === slug);
   if (!p || (!preview && p.kind !== "study")) notFound();
+  return p;
+}
+
+export async function generateMetadata(props: Props) {
+  const p = await getProject(props);
+  return {
+    title: p.title + " | Himanshu Singh",
+    description: p.kind !== "title" ? p.summary : undefined,
+  };
+}
+
+export default async function Detail(props: Props) {
+  const p = await getProject(props);
   const study = p.kind === "study" ? p.study : undefined;
   const images = p.kind !== "title" ? p.screenshots : undefined;
+  const event = study?.event;
+  const pending = !study && preview;
   const sections = [
-    ["Overview", p.kind !== "title" ? p.summary : undefined],
     ["Problem statement", study?.problem],
     ["Proposed solution", study?.proposedSolution],
-    ["My contribution", study?.contribution],
     ["Technical architecture", study?.architecture],
-    ["Implementation", study?.implementation],
-    ["Challenges", study?.challenges],
     ["Verified outcomes", study?.verifiedOutcomes],
-    ["Lessons learned", study?.lessons],
   ] as const;
   return (
     <main className="wrap detail">
@@ -38,22 +48,62 @@ export default async function Detail({
         <Link href="/#projects">← All projects</Link>
         <ThemeToggle />
       </div>
-      <span className="mono">
-        {preview ? "Development preview" : "Case study"}
-      </span>
-      <h1>{p.title}</h1>
-      <Actions project={p} />
-      {preview && p.kind === "title" && <p>Technology tags pending</p>}
-      {images?.length ? (
-        images.map((image) => (
-          <Image key={image.src} {...image} alt={image.alt} />
-        ))
-      ) : (
-        <Artwork index={projects.indexOf(p)} />
+      <div className="case-hero">
+        <div>
+          <span className="mono">
+            {p.kind === "study" ? ["Case study",p.category].filter(Boolean).join(" · ") : "Development preview"}
+          </span>
+          <h1>{p.title}</h1>
+          {study && (
+            <>
+              <strong>{study.subtitle}</strong>
+              <p className="role">{study.status}</p>
+            </>
+          )}
+        </div>
+        {!images?.length && <Artwork index={projects.indexOf(p)} />}
+      </div>
+      {study && (
+        <dl className="facts">
+          <div>
+            <dt>My role</dt>
+            <dd>{study.role}</dd>
+          </div>
+          <div>
+            <dt>Team</dt>
+            <dd>{study.teamSize} members</dd>
+          </div>
+          <div>
+            <dt>Development</dt>
+            <dd>{study.development}</dd>
+          </div>
+        </dl>
       )}
+      {event && (
+        <aside id="hackathon" className="honor">
+          <Award aria-hidden />
+          <div>
+            <strong>
+              {event.name} {event.distinction}
+            </strong>
+            <br />
+            {event.location}
+          </div>
+        </aside>
+      )}
+      {images?.map((image) => (
+        <Image key={image.src} {...image} alt={image.alt} />
+      ))}
+      {p.kind !== "title" && (
+        <section>
+          <h2>Overview</h2>
+          <p>{p.summary}</p>
+        </section>
+      )}
+      {pending && <p>Technology tags pending</p>}
       {sections.map(
         ([title, content]) =>
-          (content || preview) && (
+          (content || pending) && (
             <section key={title}>
               <h2>{title}</h2>
               {Array.isArray(content) ? (
@@ -64,6 +114,54 @@ export default async function Detail({
             </section>
           ),
       )}
+      {study && (
+        <>
+          <section>
+            <h2>Implementation &amp; technology</h2>
+            <Actions project={p} />
+            <p>{study.implementation}</p>
+            {study.modules && (
+              <Entrance>
+                <div className="modules">
+                  {study.modules.map((m) => (
+                    <article key={m.name}>
+                      <span className="mono">{m.format}</span>
+                      <h3>{m.name}</h3>
+                      <p>{m.purpose}</p>
+                    </article>
+                  ))}
+                </div>
+              </Entrance>
+            )}
+          </section>
+          <section>
+            <h2>My contribution</h2>
+            <p>{study.contribution}</p>
+          </section>
+          {[
+            { title: "Development challenges", lines: study.challenges },
+            { title: "What I learned", lines: study.lessons },
+          ].map(({ title, lines }) =>
+            lines?.length ? (
+              <section key={title}>
+                <h2>{title}</h2>
+                <ul className="points">
+                  {lines.map((line) => (
+                    <li key={line}>{line}</li>
+                  ))}
+                </ul>
+              </section>
+            ) : null,
+          )}
+          {study.future && (
+            <section>
+              <h2>Future scope</h2>
+              <p>{study.future}</p>
+            </section>
+          )}
+        </>
+      )}
+      <Link href="/#projects">Back to projects ↑</Link>
     </main>
   );
 }
