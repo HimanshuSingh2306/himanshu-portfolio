@@ -73,6 +73,7 @@ export interface Background {
     authority: string;
     date: string;
     score: string;
+    semesterResults?: string;
     detail?: string;
     logo?: ImageAsset;
     accomplishments?: string[];
@@ -82,12 +83,7 @@ export interface Background {
     items: { name: string; icon?: string; status?: "Basic" | "Learning" }[];
   }[];
   experience: Experience[];
-  achievements: {
-    event: string;
-    date: string;
-    role?: string;
-    outcome?: string;
-  }[];
+  achievements: Achievement[];
   certifications: Credential[];
   resume?: { file: Pdf; title: string };
 }
@@ -116,13 +112,35 @@ export interface Experience {
   supportingLinks?: Url[];
 }
 
+export interface Achievement {
+  id: "evolothon" | "top-ten" | "letter" | "venturex" | "uhack" | "sih";
+  title: string;
+  classification: string;
+  description: string;
+  date?: string;
+  featured?: boolean;
+  location?: string;
+  organizer?: string;
+  team?: string;
+  parent?: string;
+  role?: string;
+  project?: string;
+  detail?: string;
+}
+
 export interface Credential {
+  group: string;
+  classification: string;
+  achievementId?: Achievement["id"];
+  reviewed: boolean;
+  notes?: string;
+  period?: string;
   id: string;
   experienceId?: Experience["id"];
   title: string;
   issuer?: string;
   date?: string;
-  credentialId?: string;
+
   received: boolean;
   publiclyVisible: boolean;
   verification?: Url;

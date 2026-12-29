@@ -137,7 +137,7 @@ footer a,
   letter-spacing: -0.045em;
 }
 #links {
-  gap: clamp(18px, 2.5vw, 42px);
+  gap: clamp(14px, 1.8vw, 36px);
   margin-left: auto;
   margin-right: 24px;
 }
@@ -1177,4 +1177,58 @@ footer a {
 @media (max-width: 760px) {
   .training article { grid-template-columns: minmax(0, 1fr); gap: 12px; padding-left: 18px; }
   .training .tags li { font-size: 13px; padding: 4px 9px; }
+}
+
+.milestones, .learning {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+}
+.milestones .panel {
+  grid-column: auto;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 14px;
+}
+.milestones p, .milestones small, .participation p, .learning p {
+  color: var(--muted);
+  line-height: 1.6;
+}
+.milestones small { font-size: .9rem; }
+.milestones a { margin-top: auto; }
+.more-events { margin: 32px 0 12px; }
+.participation { border-top: 1px solid var(--line); padding: 8px 0; }
+.participation summary, .learning summary {
+  display: flex;
+  width: 100%;
+  padding: 10px 0;
+  margin: 0;
+  gap: 14px;
+}
+.participation summary span {
+  margin-left: auto;
+  font-size: .9rem;
+  color: var(--muted);
+  text-align: right;
+}
+.participation p { max-width: 75ch; margin: 8px 0; }
+.learning {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+  gap: 12px;
+}
+.learning details {
+  padding: 6px 18px;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+}
+.learning article { border-top: 1px solid var(--line); padding: 16px 0; }
+.learning h3 { font-size: 1.05rem; }
+.learning p { margin-top: 6px; font-size: .94rem; }
+@media (max-width: 860px) {
+  .milestones, .learning { grid-template-columns: minmax(0, 1fr); }
+  .participation summary { display: grid; grid-template-columns: auto 1fr; gap: 4px 12px; }
+  .participation summary span { grid-column: 2; margin: 0; text-align: left; }
 }

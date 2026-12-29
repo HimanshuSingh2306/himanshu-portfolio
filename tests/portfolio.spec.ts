@@ -83,7 +83,7 @@ test("case study availability matches publication status", async ({
     await expect(page.locator("body")).not.toContainText(
       /placeholder|pending|dev preview|preview layout/i,
     );
-    await expect(page.locator(".pending,#credentials")).toHaveCount(0);
+    await expect(page.locator(".pending")).toHaveCount(0);
     expect(
       (await request.get("/projects/student-performance-prediction-system")).status(),
     ).toBe(200);
@@ -157,7 +157,7 @@ test("approved education, skills and project inventory", async ({
 }) => {
   await page.goto("/");
   await expect(page.locator("#education .academic-score strong")).toHaveText([
-    "CGPA 9.0",
+    "CGPA 9.0/10",
     "87.8%",
     "93%",
   ]);
@@ -311,16 +311,16 @@ test("prediction study shows repository results and original screens without a d
 test("training separates projects and keeps private documents hidden", async ({ page }) => {
   await page.goto("/", { waitUntil: "networkidle" });
   const entries = page.locator("#experience article");
-  await expect(entries.locator(".period strong")).toHaveText(["IBM PBEL", "MNNIT Allahabad", "Netcamp"]);
-  await expect(entries.first()).toContainText("Grok API");
-  await expect(entries.first()).toContainText("₹4,000");
-  await expect(entries.first()).not.toContainText(/6,607|0.7721|Streamlit/);
-  await expect(entries.last()).toContainText("approximately 35 beginner-level");
-  await expect(entries.last().locator("time")).toHaveCount(0);
+  await expect(entries.locator(".period strong")).toHaveText(["Netcamp Solutions Private Limited", "IBM PBEL", "IIHMF, MNNIT Allahabad"]);
+  await expect(entries.nth(1)).toContainText("Grok API");
+  await expect(entries.nth(1)).toContainText("₹4,000");
+  await expect(entries.nth(1)).not.toContainText(/6,607|0.7721|Streamlit/);
+  await expect(entries.first()).toContainText("approximately 35 beginner-level");
+  await expect(entries.first().locator("time")).toHaveText(["9 Sept 2026", "9 Oct 2026"]);
   await expect(entries.locator(".training-meta span:last-child")).toHaveText([
-    "Completion certificate received", "Completion certificate received", "4 certificates received",
+    "4 certificates received", "Completion certificate received", "Completion certificate received",
   ]);
-  await expect(page.locator('#credentials, [href*="/certificates/"], [src*="/certificates/"]')).toHaveCount(0);
+  await expect(page.locator('[href*="/certificates/"], [src*="/certificates/"]')).toHaveCount(0);
   await expect(entries.locator("a")).toHaveCount(1);
   for (const summary of await entries.locator("summary").all()) {
     await summary.focus();
@@ -342,7 +342,46 @@ test("training separates projects and keeps private documents hidden", async ({ 
       ), theme + width).toBeTruthy();
     }
   }
-  await entries.nth(1).getByRole("link").click();
+  await entries.last().getByRole("link").click();
   await expect(page).toHaveURL(/projects\/student-performance-prediction-system$/);
   await expect(page.getByText(/Kaggle dataset/)).toBeVisible();
+});
+
+test("recognition, participation and metadata respect publication decisions", async ({ page }) => {
+  await page.goto("/", {waitUntil: "networkidle"});
+  const section = page.locator("#achievements");
+  await expect(section.locator("article")).toHaveCount(3);
+  await expect(section.locator("details")).toHaveCount(3);
+  await expect(section).not.toContainText(/finalist|final round selection|winner/i);
+  await expect(page.locator(".heading .mono")).toHaveText(
+    Array.from({length: 9}, (_,i) => "/ 0" + (i+1))
+  );
+  await expect(page.locator("#education")).toContainText(/8.95\/10.*9.00\/10/);
+  const learning = page.locator("#credentials");
+  await expect(learning.locator("summary")).toHaveCount(7);
+  await expect(learning.locator("a, iframe, img, button")).toHaveCount(0);
+  for (const summary of await page.locator("#achievements summary, #credentials summary").all()) {
+    await summary.press("Enter");
+    await expect(summary.locator("..")).toHaveJSProperty("open", true);
+    await summary.press("Space");
+    await expect(summary.locator("..")).toHaveJSProperty("open", false);
+    await summary.press("Enter");
+  }
+  await expect(section.locator('a[href="/projects/kairo-ai"]')).toBeVisible();
+  await expect(section.locator('a[href="/projects/anvaya-healthcare"]')).toBeVisible();
+  const records = learning.locator("[data-credential]");
+  await expect(records).toHaveCount(9);
+  expect(await records.evaluateAll(els => new Set(els.map(el => el.getAttribute("data-credential"))).size)).toBe(9);
+  await expect(learning.locator('[data-credential="venturex"]')).toContainText("18 August 2026");
+  await expect(learning.locator('[data-credential="uhack"]')).toContainText("17–18 March 2026");
+  await expect(page.locator("#experience article").last()).toContainText("22 May 2026");
+  for (const theme of ["dark","light"]) {
+    if (theme === "light") await page.getByRole("button", {name:"Switch to light theme"}).click();
+    for (const width of [320,390,768,1024,1051,1200,1440,1920]) {
+      await page.setViewportSize({width,height:850});
+      expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth &&
+        [...document.querySelectorAll("#credentials details,#achievements article,nav")].every(el => el.scrollWidth <= el.clientWidth+1)
+      ), theme + width).toBe(true);
+    }
+  }
 });

@@ -9,9 +9,9 @@ import { projects } from "@/content/projects";
 import { Navigation, Entrance } from "@/components/navigation";
 import { Blueprint } from "@/components/blueprint";
 import { ProjectCard, preview } from "@/components/projects";
-import { Certificate, DocumentView } from "@/components/records";
+import { Milestones, Learning } from "@/components/recognition";
+import { DocumentView } from "@/components/records";
 
-const published = data.certifications.filter(item => item.received && item.publiclyVisible);
 const contact = profile.contact;
 const channels = [
   { label: "Email", url: contact?.email && "mailto:" + contact.email },
@@ -95,24 +95,14 @@ export default function Home() {
       body: <ExperienceTimeline entries={data.experience} certificates={data.certifications} />,
     },
     {
+      name: "Achievements",
+      title: "Achievements & Milestones",
+      body: <Milestones />,
+    },
+    {
       name: "Credentials",
-      title: "Achievements & certifications",
-      hide: !data.achievements.length && !published.length,
-      body: (
-        <div className="gallery">
-          {data.achievements.map((a) => (
-            <article className="panel" key={a.event}>
-              <span className="mono">{a.date}</span>
-              <h3>{a.event}</h3>
-              <p>{a.role}</p>
-              <p>{a.outcome}</p>
-            </article>
-          ))}
-          {published.map((item) => (
-            <Certificate key={item.id} item={item} />
-          ))}
-        </div>
-      ),
+      title: "Certifications & Continuous Learning",
+      body: <Learning />,
     },
     {
       name: "Resume",

@@ -1,3 +1,4 @@
+import { academics, achievements } from "./achievements";
 import { experience } from "./experience";
 import { certifications } from "./certifications";
 import type { Background } from "./models";
@@ -10,11 +11,12 @@ export const background: Background = {
   education: [
     {
       title: "B.Tech in Computer Science and Engineering",
-      institution: "United College of Engineering & Research, Prayagraj",
+      institution: academics.institution,
       authority: "Dr. A.P.J. Abdul Kalam Technical University (AKTU)",
       date: "Expected graduation · 2029",
-      score: "CGPA 9.0",
+      score: `CGPA ${academics.cgpa}/10`,
       detail: "Through Semester 2",
+      semesterResults: `SGPA · Semester 1  ${academics.semester1}/10  ·  Semester 2  ${academics.semester2}/10`,
     },
     {
       title: "Class XII — Intermediate",
@@ -109,6 +111,6 @@ export const background: Background = {
     },
   ],
   experience,
-  achievements: [],
+  achievements,
   certifications,
 };

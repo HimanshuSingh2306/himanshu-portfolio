@@ -39,6 +39,14 @@ All three studies are published locally. Keep conceptual card covers separate fr
 
 ## Experience and certificates
 
-Edit the ordered entries in src/content/experience.ts. Use ISO calendar dates and omit unknown dates. Link a published project by associatedProjectSlug. The PBEL extension has a separate title and does not inherit the training project's metrics.
+Edit the ordered entries in src/content/experience.ts. Use ISO calendar dates and omit unknown dates. Link a published project by associatedProjectSlug. The PBEL extension has a separate title and does not inherit the individual internship project's metrics.
 
 src/content/certifications.ts associates records by experienceId. Receipt counts are independent of publication. Keep publiclyVisible false until explicit approval and privacy review. Never put original documents, sensitive IDs or unapproved assets in public or version control. Only reference reviewed, redacted copies. Review certificate wording and issuer details against original documents before publication.
+
+## Recognition and continuous learning
+
+Maintain the approved display order in src/content/achievements.ts. The academics object supplies SGPA and CGPA independently. Never derive CGPA from the two semester grades. Featured entries occupy the primary grid. Secondary entries use native details elements. Link existing projects by slug and associate credentials by achievementId or experienceId.
+
+VentureX confirms participation with Team Model Mavericks at E-Summit 2026. The organizer is named separately from the issuer. August 18 is the certificate issue date. The event dates, 36-hour duration and selected problem statement come from the participant. UHack confirms participation. The researcher role is participant-supplied. The letter belongs to academic recognition. Google Cloud exercises are learning activities outside the reviewed certificate count.
+
+Document review means inspection of supplied evidence and does not imply independent issuer authentication. Nine reviewed credentials are represented by public metadata only. Keep all documents and event photos outside the checkout. Publishing any sanitized copy or verification link requires separate owner approval, a privacy review and an explicit viewer change. Check both the production output and Git index before committing.

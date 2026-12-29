@@ -67,6 +67,7 @@ interface Entry {
   performance?: string;
   authority?: string;
   detail?: string;
+  semesterResults?: string;
   responsibilities?: string[];
   accomplishments?: string[];
 }
@@ -79,6 +80,7 @@ export function TimelineEntry({
   performance,
   authority,
   detail,
+  semesterResults,
   responsibilities,
   accomplishments,
 }: Entry) {
@@ -97,6 +99,7 @@ export function TimelineEntry({
         <h3>{title}</h3>
         {organization && <p>{organization}</p>}
         {authority && <p>{authority}</p>}
+        {semesterResults && <p>{semesterResults}</p>}
         {performance && (
           <div className="academic-score">
             <strong>{performance}</strong>
