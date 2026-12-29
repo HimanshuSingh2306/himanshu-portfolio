@@ -62,10 +62,16 @@ interface ProjectDetails {
   demo?: Url;
 }
 
+export interface SearchCopy {
+  title: string;
+  description: string;
+  imageAlt: string;
+}
+
 export type Project = { title: string; slug: string } & (
   | { kind: "title" }
   | ({ kind: "card" } & ProjectDetails)
-  | ({ kind: "study"; study: CaseStudy } & ProjectDetails)
+  | ({ kind: "study"; seo: SearchCopy & { credit: "author" | "contributor" }; study: CaseStudy } & ProjectDetails)
 );
 
 export interface Background {

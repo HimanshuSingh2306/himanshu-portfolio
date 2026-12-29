@@ -18,3 +18,9 @@ Use Node.js 24 and npm. From the repository root run `npm ci`, then `npm run dev
 ## Release
 
 Vercel Hobby can use the Next.js framework preset, repository root, Node 24, npm ci and npm run build. No custom server or paid API is required. Obtain explicit approval before any public preview, production push, merge or deployment. Review automatic deployment settings before connecting GitHub. After release verify the approved URL. Roll back to a known good Vercel deployment and revert the corresponding Git change through review. Never force push.
+
+## Search and sharing
+
+Edit the home title and description in `src/content/seo.ts`. Identity and professional profiles come from `src/content/profile.ts`. Each published study in `src/content/projects.ts` has an `seo` block for its short title, description, artwork description and individual credit. See the [SEO and sharing guide](docs/search.md) for icons, image replacement, release tests and Search Console.
+
+Indexing is off by default. Copy `.env.example` to `.env.local` for local configuration. Leave `SITE_URL` blank until the canonical HTTPS origin is confirmed. Only after separate launch approval, set that origin and `ENABLE_INDEXING=true` in production and rebuild. Keep previews disabled. Never use the cloud preview address as the site URL.

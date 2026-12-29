@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
-import { profile } from "@/content/profile";
+import { seo } from "@/content/seo";
 import localFont from "next/font/local";
 import "./globals.css";
 
@@ -20,8 +20,10 @@ const IBMPlexMono = localFont({
 });
 
 export const metadata: Metadata = {
-  title: profile.name,
-  description: profile.role,
+  title: seo.home.title,
+  description: seo.home.description,
+  authors: [{ name: seo.name }],
+  robots: seo.robots,
 };
 
 // Apply a saved preference before paint. Only the root attribute may differ.

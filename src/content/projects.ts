@@ -5,6 +5,12 @@ export const projects: Project[] = [
     kind: "study",
     title: "Student Performance Prediction System",
     slug: "student-performance-prediction-system",
+    seo: {
+      credit: "author",
+      title: "Student Exam Score Prediction with Python & Streamlit",
+      description: "An individual machine learning project using Linear Regression on 6,607 student records to predict exam scores in a Python and Streamlit app. Test R² 0.7721, MAE 0.4477.",
+      imageAlt: "Student Performance Prediction System with an actual Streamlit prediction result.",
+    },
     category: "Machine Learning",
     summary: "I used 6,607 student records to predict exam scores. My Linear Regression model achieved R² 0.7721 and MAE 0.4477 on the test set. I deployed it with Streamlit.",
     technologies: ["Python", "NumPy", "Pandas", "Scikit-learn", "Jupyter Notebook", "Streamlit"],
@@ -48,6 +54,12 @@ export const projects: Project[] = [
     kind: "study",
     title: "KAIRO AI",
     slug: "kairo-ai",
+    seo: {
+      credit: "contributor",
+      title: "KAIRO AI | Student Workspace MVP",
+      description: "Frontend work on a working MVP for an AI-powered student workspace. The team participated in the EVOLOTHON Grand Finale.",
+      imageAlt: "KAIRO AI student workspace with geometric concept artwork.",
+    },
     category: "AI · EdTech · Career Development",
     summary:
       "I built the landing page and feature previews for a student workspace. Our three-person team integrated an AI API for the MVP.",
@@ -110,6 +122,12 @@ export const projects: Project[] = [
     kind: "study",
     title: "ANVAYA Healthcare",
     slug: "anvaya-healthcare",
+    seo: {
+      credit: "contributor",
+      title: "ANVAYA Healthcare | Patient Consent Prototype",
+      description: "Frontend work and ABHA/ABDM research for a healthcare prototype, with a proposed architecture for patient consent to access health records.",
+      imageAlt: "ANVAYA Healthcare consent prototype with geometric concept artwork.",
+    },
     category: "Digital Healthcare",
     summary:
       "I contributed to the frontend and researched ABHA/ABDM integration for a proposed patient consent workflow in a six-person team.",

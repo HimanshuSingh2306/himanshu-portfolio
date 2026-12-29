@@ -14,6 +14,11 @@ import { ProjectCard, preview } from "@/components/projects";
 import { Milestones, Learning } from "@/components/recognition";
 import { DocumentView } from "@/components/records";
 
+import { PageData } from "@/components/page-data";
+import { pageMetadata } from "@/content/seo";
+
+export const metadata = pageMetadata();
+
 const contact = profile.contact;
 const channels = [
   { label: "Email", url: contact?.email && "mailto:" + contact.email },
@@ -129,6 +134,7 @@ export default function Home() {
         items={["Home", ...sections.map((section) => section.name)]}
       />
       <main id="main" className="wrap">
+        <PageData />
         <section id="home" className="hero">
           <div>
             <div className="eyebrow mono">

@@ -8,6 +8,9 @@ import { Actions, Artwork, preview } from "@/components/projects";
 import { SectionEntrances } from "@/components/section-entrances";
 import { ThemeToggle } from "@/components/theme-toggle";
 
+import { PageData } from "@/components/page-data";
+import { pageMetadata } from "@/content/seo";
+
 const metrics = ["MAE", "MSE", "RMSE", "R²"] as const;
 
 type Props = { params: Promise<{ slug: string }> };
@@ -27,10 +30,7 @@ async function getProject({ params }: Props) {
 
 export async function generateMetadata(props: Props) {
   const p = await getProject(props);
-  return {
-    title: p.title + " | Himanshu Singh",
-    description: p.kind !== "title" ? p.summary : undefined,
-  };
+  return p.kind === "study" ? pageMetadata(p) : { title: p.title, robots: { index: false } };
 }
 
 export default async function Detail(props: Props) {
@@ -51,6 +51,7 @@ export default async function Detail(props: Props) {
   ] as const;
   return (
     <main className="wrap detail">
+      {p.kind === "study" && <PageData project={p} />}
       <div className="bar">
         <Link prefetch={false} href="/#projects">← All projects</Link>
         <ThemeToggle />
