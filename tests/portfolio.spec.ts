@@ -72,7 +72,7 @@ test("case study availability matches publication status", async ({
   await page.goto("/");
   await expect(page.locator(".project")).toHaveCount(5);
   if (preview) {
-    await expect(page.locator(".pending")).toHaveCount(3);
+    await expect(page.locator(".pending")).toHaveCount(2);
     await page.locator(".study").first().click();
     await expect(
       page.getByRole("heading", { name: "Technical architecture" }),
@@ -81,11 +81,9 @@ test("case study availability matches publication status", async ({
     await expect(page).toHaveURL(/#projects$/);
   } else {
     await expect(page.locator("body")).not.toContainText(
-      /placeholder|pending|preview/i,
+      /placeholder|pending|dev preview|preview layout/i,
     );
-    await expect(
-      page.locator(".study,.pending,#resume,#experience,#contact"),
-    ).toHaveCount(0);
+    await expect(page.locator(".study,.pending,#experience")).toHaveCount(0);
     expect((await request.get("/projects/kairo-ai")).status()).toBe(404);
   }
 });
@@ -118,4 +116,35 @@ test("sticky navigation leaves section headings visible", async ({ page }) => {
     await expect(page.locator(".skill")).toHaveCount(5);
     await expect(page.locator("#experience .timeline")).toHaveCount(1);
   }
+});
+
+test("contact links, resume preview and download use approved resources", async ({
+  page,
+  request,
+}) => {
+  await page.goto("/");
+  for (const href of [
+    "mailto:himanshusingh6654321@gmail.com",
+    "https://github.com/HimanshuSingh2306",
+    "https://www.linkedin.com/in/himanshu-singh-989b62373/",
+  ]) {
+    await expect(page.locator('#contact a[href="' + href + '"]')).toBeVisible();
+  }
+  const file = "/resume/himanshu-singh.pdf";
+  await page.locator(".resume-action").click();
+  await page.getByText("Preview resume", { exact: true }).click();
+  const frame = page.locator("#resume iframe");
+  await expect(frame).toBeVisible();
+  await expect(frame).toHaveAttribute("src", file);
+  await expect(
+    page.getByRole("link", { name: /View Full Resume/ }),
+  ).toHaveAttribute("href", file);
+  const pdf = await request.get(file);
+  expect(pdf.status()).toBe(200);
+  expect(pdf.headers()["content-type"]).toContain("application/pdf");
+  const download = page.waitForEvent("download");
+  await page.getByRole("link", { name: /Download Resume/ }).click();
+  const result = await download;
+  expect(result.suggestedFilename()).toBe("himanshu-singh.pdf");
+  expect(await result.failure()).toBeNull();
 });
