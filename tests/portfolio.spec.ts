@@ -72,7 +72,7 @@ test("case study availability matches publication status", async ({
   await page.goto("/");
   await expect(page.locator(".project")).toHaveCount(5);
   if (preview) {
-    await expect(page.locator(".pending")).toHaveCount(4);
+    await expect(page.locator(".pending")).toHaveCount(3);
     await page.locator(".study").first().click();
     await expect(
       page.getByRole("heading", { name: "Technical architecture" }),
@@ -87,5 +87,35 @@ test("case study availability matches publication status", async ({
       page.locator(".study,.pending,#resume,#experience,#contact"),
     ).toHaveCount(0);
     expect((await request.get("/projects/kairo-ai")).status()).toBe(404);
+  }
+});
+
+test("sticky navigation leaves section headings visible", async ({ page }) => {
+  await page.goto("/", { waitUntil: "networkidle" });
+  for (const width of [390, 1440]) {
+    await page.setViewportSize({ width, height: 800 });
+    const links = page.locator("#links a");
+    for (const link of await links.all()) {
+      if (width === 390)
+        await page.getByRole("button", { name: "Open menu" }).click();
+      const id = await link.getAttribute("href");
+      await link.click();
+      await expect(page.locator(id + " :is(h1,h2)").first()).toBeInViewport();
+      const headerBottom = await page
+        .locator("header")
+        .evaluate((el) => el.getBoundingClientRect().bottom);
+      await expect
+        .poll(() =>
+          page
+            .locator(id + " :is(h1,h2)")
+            .first()
+            .evaluate((el) => el.getBoundingClientRect().top),
+        )
+        .toBeGreaterThanOrEqual(headerBottom);
+    }
+  }
+  if (preview) {
+    await expect(page.locator(".skill")).toHaveCount(5);
+    await expect(page.locator("#experience .timeline")).toHaveCount(1);
   }
 });

@@ -1,12 +1,7 @@
+import { Skills, TimelineEntry } from "@/components/background";
+import { SocialLinks } from "@/components/social";
 import Image from "next/image";
-import {
-  ArrowDown,
-  ArrowUp,
-  GraduationCap,
-  FileText,
-  Award,
-  BriefcaseBusiness,
-} from "lucide-react";
+import { ArrowDown, ArrowUp, FileDown, FileText, Award } from "lucide-react";
 import { profile } from "@/content/profile";
 import { background as data } from "@/content/background";
 import { projects } from "@/content/projects";
@@ -76,73 +71,43 @@ export default function Home() {
       name: "Skills",
       title: "Technical skills",
       hide: !data.skills.length,
-      body: (
-        <div className="gallery">
-          {data.skills.map((s) => (
-            <article className="panel" key={s.category}>
-              <h3>{s.category}</h3>
-              <p>{s.items.join(" · ")}</p>
-            </article>
-          ))}
-          {!data.skills.length &&
-            preview &&
-            [
-              "Programming languages",
-              "AI & machine learning",
-              "Web development",
-              "Databases & backend",
-              "Development tools",
-            ].map((s) => (
-              <div key={s} className="panel">
-                {s}
-                <p>Skills pending</p>
-              </div>
-            ))}
-        </div>
-      ),
+      body: <Skills groups={data.skills} />,
     },
     {
       name: "Education",
       title: "Education",
       body: data.education.map((e) => (
-        <article className="timeline" key={e.institution}>
-          <GraduationCap aria-hidden />
-          <div>
-            <span className="mono">
-              Expected graduation · {e.expectedGraduation}
-            </span>
-            <h3>{e.field}</h3>
-            <p>{e.institution}</p>
-            {e.cgpa && <p>CGPA {e.cgpa}</p>}
-          </div>
-        </article>
+        <TimelineEntry
+          key={e.institution}
+          education
+          title={[e.qualification, e.field].filter(Boolean).join(" · ")}
+          date={e.period ?? "Expected graduation · " + e.expectedGraduation}
+          organization={e.institution}
+          performance={e.cgpa}
+          logo={e.logo}
+          accomplishments={e.accomplishments}
+        />
       )),
     },
     {
       name: "Experience",
       title: "Experience & training",
       hide: !data.experience.length,
-      body: data.experience.length ? (
-        data.experience.map((e) => (
-          <article className="timeline" key={e.organization + e.period}>
-            <BriefcaseBusiness />
-            <div>
-              <span className="mono">
-                {e.period} · {e.kind}
-              </span>
-              <h3>{e.role}</h3>
-              <p>{e.organization}</p>
-              {[...e.responsibilities, ...(e.accomplishments ?? [])].map(
-                (r) => (
-                  <p key={r}>{r}</p>
-                ),
-              )}
-            </div>
-          </article>
-        ))
-      ) : (
-        <Pending title="Internship or training" icon={BriefcaseBusiness} />
-      ),
+      body: data.experience.length
+        ? data.experience.map((e) => (
+            <TimelineEntry
+              key={e.organization + e.period}
+              {...e}
+              title={e.role}
+              date={e.period + " · " + e.kind}
+            />
+          ))
+        : preview && (
+            <TimelineEntry
+              title="Internship or training"
+              date="Preview · Details pending"
+            />
+          ),
     },
     {
       name: "Credentials",
@@ -218,22 +183,33 @@ export default function Home() {
             </h1>
             <h2>{profile.role}</h2>
             <p>
-              I’m interested in Artificial Intelligence, Machine Learning and
-              Software Development.
+              I’m exploring how artificial intelligence and machine learning can
+              shape the software we build.
             </p>
             <div className="actions">
               <a className="cta" href="#projects">
                 Explore My Work <ArrowDown size={18} />
               </a>
-              {data.resume && <a href="#resume">Resume ↓</a>}
-              <Profiles />
+              {data.resume && (
+                <a className="resume-action" href="#resume">
+                  <FileDown size={18} /> Resume
+                </a>
+              )}
+              <SocialLinks />
             </div>
           </div>
-          {profile.portrait ? (
-            <Image {...profile.portrait} alt={profile.portrait.alt} priority />
-          ) : (
+          <div className="identity">
             <Blueprint />
-          )}
+            {profile.portrait && (
+              <Image
+                className="portrait"
+                {...profile.portrait}
+                alt={profile.portrait.alt}
+                preload
+                sizes="(max-width:760px) 180px, 260px"
+              />
+            )}
+          </div>
         </section>
         {sections.map(({ name, title, body }, i) => (
           <section

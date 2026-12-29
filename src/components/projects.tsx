@@ -9,13 +9,17 @@ export function Actions({ project: p }: { project: Project }) {
   if (p.kind === "title") return null;
   return (
     <>
-      <ul className="tags">
-        {p.technologies.map((t) => (
-          <li key={t}>{t}</li>
-        ))}
-      </ul>
-      {p.github && <a href={p.github}>GitHub ↗</a>}
-      {p.demo && <a href={p.demo}>Live demo ↗</a>}
+      {p.technologies.length > 0 && (
+        <ul className="tags">
+          {p.technologies.map((t) => (
+            <li key={t}>{t}</li>
+          ))}
+        </ul>
+      )}
+      <div className="resources">
+        {p.github && <a href={p.github}>GitHub ↗</a>}
+        {p.demo && <a href={p.demo}>Live demo ↗</a>}
+      </div>
     </>
   );
 }
@@ -78,29 +82,51 @@ export function ProjectCard({
   project: Project;
   index: number;
 }) {
+  const contribution =
+    p.kind === "study"
+      ? p.study.contribution
+      : p.kind === "card"
+        ? p.contribution
+        : undefined;
   const image = p.kind !== "title" && p.screenshots?.[0];
   return (
     <article className="project">
       {image ? (
-        <Image {...image} alt={image.alt} />
+        <Image
+          {...image}
+          alt={image.alt}
+          sizes="(max-width:760px) 90vw, (max-width:1050px) 50vw, 588px"
+        />
       ) : (
         preview && <Artwork index={index} />
       )}
       <div className="pad">
         <span className="mono">
           {String(index + 1).padStart(2, "0")} /{" "}
-          {p.kind !== "title" && p.category}
+          {p.kind !== "title" && p.category ? p.category : "Project"}
         </span>
         <h3>{p.title}</h3>
         {p.kind !== "title" && (
           <>
             <p>{p.summary}</p>
-            <p>{p.kind === "study" ? p.study.contribution : p.contribution}</p>
+            {contribution && (
+              <p className="contribution">
+                <strong>My contribution</strong> {contribution}
+              </p>
+            )}
             <Actions project={p} />
           </>
         )}
         {(p.kind === "study" || preview) && (
-          <Link className="study" href={"/projects/" + p.slug}>
+          <Link
+            aria-label={
+              (p.kind === "study" ? "Case study" : "Preview layout") +
+              " for " +
+              p.title
+            }
+            className="study"
+            href={"/projects/" + p.slug}
+          >
             {p.kind === "study" ? "Case study" : "Preview layout"}{" "}
             <ArrowUpRight size={17} />
           </Link>

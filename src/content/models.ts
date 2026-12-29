@@ -1,6 +1,6 @@
 type Url = `https://${string}`;
 type Pdf = `/${string}.pdf`;
-type ImageAsset = {
+export type ImageAsset = {
   src: `/${string}.${"webp" | "avif" | "jpg" | "png"}`;
   alt: string;
   width: number;
@@ -51,14 +51,22 @@ export type Project = { title: string; slug: string } & (
 export interface Background {
   education: {
     institution: string;
+    qualification?: string;
+    period?: string;
+    logo?: ImageAsset;
+    accomplishments?: string[];
     field: string;
     expectedGraduation: number;
     cgpa?: string;
   }[];
-  skills: { category: string; items: string[] }[];
+  skills: {
+    category: string;
+    items: (string | { name: string; icon: ImageAsset })[];
+  }[];
   experience: {
     kind: "internship" | "training" | "industrial training" | "summer training";
     organization: string;
+    logo?: ImageAsset;
     role: string;
     period: string;
     responsibilities: string[];

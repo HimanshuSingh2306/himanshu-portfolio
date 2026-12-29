@@ -78,7 +78,7 @@ body {
 }
 
 html {
-  scroll-padding-top: 84px;
+  scroll-padding-top: var(--header-height, 83px);
 }
 @media (prefers-reduced-motion: no-preference) {
   html {
@@ -185,7 +185,7 @@ footer a:hover {
   display: grid;
   grid-template-columns: 57% 43%;
   align-items: center;
-  padding: clamp(48px, 5vw, 84px) 0;
+  padding: clamp(40px, 4vw, 64px) 0;
 }
 .mono,
 .art small,
@@ -266,11 +266,11 @@ p {
 .detail section,
 footer {
   border-top: 1px solid var(--line);
-  padding: 64px 0 84px;
+  padding: clamp(40px, 4vw, 60px) 0;
 }
 .heading {
   gap: 22px;
-  margin-bottom: 36px;
+  margin-bottom: 30px;
 }
 .heading .mono {
   font-size: 15px;
@@ -411,8 +411,8 @@ details[open] summary::before {
 }
 .timeline {
   align-items: flex-start;
-  border-left: 2px solid var(--accent);
-  background: var(--panel);
+  position: relative;
+  padding: 12px 0 22px;
 }
 .timeline svg,
 .pending svg {
@@ -450,6 +450,9 @@ footer a {
   font-size: 14px;
 }
 @media (max-width: 1050px) {
+  html {
+    --header-height: 71px;
+  }
   .menu {
     display: grid;
     place-items: center;
@@ -492,14 +495,11 @@ footer a {
   .split {
     gap: 16px;
   }
-  .project {
+  .project:nth-child(n) {
     grid-column: span 3;
   }
-  .project:last-child {
+  .projects .project:last-child {
     grid-column: span 6;
-  }
-  .project:last-child .art svg {
-    max-height: 230px;
   }
 }
 @media (max-width: 760px) {
@@ -531,13 +531,13 @@ footer a {
     margin-top: 24px;
   }
   .blueprint {
-    width: min(86%, 360px);
+    width: 100%;
     margin: auto;
   }
   .projects > *,
   .gallery > *,
   .split > *,
-  .project:nth-child(n) {
+  .projects .project:nth-child(n) {
     grid-column: 1;
   }
   .heading {
@@ -553,9 +553,237 @@ footer a {
   }
   .timeline {
     gap: 12px;
-    padding: 16px;
+    padding: 8px 0 16px;
   }
   footer.bar {
     font-size: 12px;
+  }
+}
+
+/* Keep the drafting grid behind a future portrait and shift the H beside it. */
+.identity {
+  position: relative;
+  width: min(93%, 460px);
+  justify-self: end;
+}
+.identity:has(.portrait) .blueprint g[transform^="matrix"] {
+  transform: translate(-143px, 86px) scale(0.46)
+    matrix(0.866, -0.5, 0, 1, 31, 17);
+}
+.portrait {
+  position: absolute;
+  width: 54%;
+  aspect-ratio: 4/5;
+  object-fit: cover;
+  right: 11%;
+  top: 14%;
+  border: 1px solid var(--line);
+  border-radius: 50% 50% 16px 16px;
+}
+.actions a.social,
+.actions a.resume-action {
+  margin: 0;
+  border: 1px solid var(--line);
+  justify-content: center;
+}
+.actions a.social {
+  width: 44px;
+  border-radius: 50%;
+}
+.actions a.resume-action {
+  padding: 0 18px;
+  min-height: 56px;
+  border-radius: 9px;
+}
+.actions a:is(.resume-action, .social):hover {
+  background: var(--panel);
+  border-color: var(--accent);
+}
+
+.project,
+.pad {
+  display: flex;
+  flex-direction: column;
+}
+.project .art,
+.project > img {
+  flex: none;
+  aspect-ratio: 2;
+  height: auto;
+  overflow: hidden;
+  border-bottom: 1px solid var(--line);
+}
+.pad {
+  flex: 1;
+  align-items: flex-start;
+  padding-block: 24px 18px;
+}
+.pad h3 {
+  margin: 8px 0 16px;
+}
+.pad p {
+  margin: 0 0 12px;
+  font-size: 15px;
+}
+.contribution strong {
+  color: var(--ink);
+  display: block;
+}
+.project .study {
+  width: 100%;
+  justify-content: space-between;
+  margin: auto 0 0;
+  border-top: 1px solid var(--line);
+  padding-top: 10px;
+  font-size: 14px;
+}
+.study svg {
+  transition: transform 0.2s;
+}
+.study:hover svg {
+  transform: translate(2px, -2px);
+}
+.resources {
+  display: flex;
+  flex-wrap: wrap;
+  font-size: 14px;
+}
+.tags li,
+.unlisted {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  background: var(--canvas);
+  font-size: 13px;
+}
+.tags img {
+  width: 18px;
+  height: 18px;
+  aspect-ratio: 1;
+  object-fit: contain;
+}
+.skill-grid {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 16px;
+}
+.skill {
+  display: flex;
+  align-items: flex-start;
+  flex-direction: column;
+  padding: 24px;
+  transition: border-color 0.2s;
+}
+.skill:nth-child(-n + 2) {
+  grid-column: span 3;
+}
+.skill:hover {
+  border-color: color-mix(in srgb, var(--accent) 45%, var(--line));
+}
+.skill svg {
+  color: var(--accent);
+}
+.skill h3 {
+  font-size: 21px;
+  margin: 18px 0;
+}
+.skill .tags,
+.unlisted {
+  margin: auto 0 0;
+}
+.unlisted {
+  padding: 4px 12px;
+  color: var(--muted);
+  border: 1px dashed var(--line);
+  border-radius: 20px;
+}
+.timeline::before {
+  content: "";
+  position: absolute;
+  left: 26px;
+  top: 0;
+  bottom: 0;
+  width: 1px;
+  background: var(--line);
+}
+.marker {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 53px;
+  height: 53px;
+  flex: none;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  background: var(--panel);
+}
+.marker img {
+  object-fit: contain;
+  height: 36px;
+  width: 36px;
+}
+.record {
+  flex: 1;
+  padding: 22px 26px;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+}
+.record h3 {
+  margin: 7px 0;
+}
+.record p {
+  margin: 0;
+}
+.record h4 {
+  font-weight: 700;
+  margin-top: 16px;
+}
+.record ul {
+  list-style: disc;
+  padding-left: 20px;
+  color: var(--muted);
+}
+.record li::marker {
+  color: var(--accent);
+}
+@media (min-width: 761px) and (max-width: 1050px) {
+  .skill:nth-child(n) {
+    grid-column: span 3;
+  }
+  .skill:last-child {
+    grid-column: span 6;
+  }
+}
+@media (max-width: 760px) {
+  .identity {
+    width: min(76%, 300px);
+    justify-self: center;
+  }
+  .skill:nth-child(n) {
+    grid-column: span 6;
+  }
+  .skill {
+    padding: 20px;
+  }
+  .marker {
+    width: 37px;
+    height: 37px;
+  }
+  .marker svg,
+  .marker img {
+    width: 20px;
+    height: 20px;
+  }
+  .timeline::before {
+    left: 18px;
+  }
+  .record {
+    padding: 16px;
+    min-width: 0;
+  }
+  .record .mono {
+    font-size: 11px;
+    letter-spacing: 0.03em;
   }
 }
