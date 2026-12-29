@@ -62,7 +62,79 @@ export const projects: Project[] = [
         "Potential improvements include more personalized mentoring and career plans, internship recommendations, richer dashboards, document management and account controls. Further work could also address backend scaling, accessibility and mobile usability.",
     },
   },
-  { kind: "title", title: "ANVAYA Healthcare", slug: "anvaya-healthcare" },
+  {
+    kind: "study",
+    title: "ANVAYA Healthcare",
+    slug: "anvaya-healthcare",
+    category: "Digital Healthcare",
+    summary:
+      "A digital healthcare platform prototype exploring ABHA/ABDM integration, patient-controlled medical record access and hospital-managed report uploads. Our six-member team developed it for the Smart India Hackathon internal college round.",
+    technologies: [],
+    study: {
+      status: "Prototype",
+      subtitle: "Consent-Based Digital Healthcare Platform",
+      role: "Frontend Developer & Research Contributor",
+      teamSize: 6,
+      development: "July – September 2026",
+      event: {
+        name: "Smart India Hackathon",
+        distinction: "— Internal College Round",
+        location: "United College of Engineering & Research, Prayagraj",
+      },
+      concepts: [
+        "HealthTech",
+        "ABHA/ABDM Research",
+        "Healthcare System Design",
+        "Consent-Based Access",
+      ],
+      problem:
+        "Patients often have reports scattered across hospitals, clinics and labs. Doctors may lack relevant history during consultations, while sharing entire files can expose unrelated information.",
+      proposedSolution:
+        "A shared workspace would let hospitals add reports, patients organize them and doctors request only the records relevant to a consultation.",
+      implementation:
+        "We built a frontend prototype and researched interoperability. Patient identification, report storage, hospital connections and consent handling remained proposed workflows.",
+      modules: [
+        {
+          name: "Patient dashboard",
+          format: "Patients",
+          purpose:
+            "View reports, organize medical history and approve or deny requests.",
+        },
+        {
+          name: "Doctor dashboard",
+          format: "Doctors",
+          purpose:
+            "Request specific records and review them only after authorization.",
+        },
+        {
+          name: "Report uploads",
+          format: "Hospitals",
+          purpose:
+            "Allow authorized staff to upload PDF reports to a patient’s record.",
+        },
+        {
+          name: "Role-based permissions",
+          format: "Access design",
+          purpose:
+            "Separate the actions available to patients, doctors and hospital staff.",
+        },
+      ],
+      workflow: "patient-consent",
+      proposedArchitecture:
+        "We considered Node.js and Express.js for backend services, MongoDB for storage, JWT for authentication, role-based access control for authorization and FHIR for exchanging health records. These were design options. The prototype’s implementation stack is unconfirmed.",
+      contribution:
+        "I contributed to the frontend prototype and researched the Ayushman Bharat Health Account (ABHA) and Ayushman Bharat Digital Mission (ABDM). I helped plan how identification, hospital uploads and patient authorization could fit together. My integration work was research and planning only.",
+      challenges: [
+        "Mapping different permissions to clear screens while keeping patients in control of sharing.",
+        "Coordinating research and frontend work across six teammates for the internal round.",
+      ],
+      lessons: [
+        "I learned to separate patient identity from consent and to translate healthcare interoperability requirements into interface decisions.",
+      ],
+      future:
+        "Future work could test ABHA authentication in the ABDM Sandbox, implement controlled uploads and consent records, and evaluate FHIR exchange with authorized systems. Encryption, audit trails, mobile accessibility and independent security and compliance assessments would also be needed.",
+    },
+  },
   {
     kind: "title",
     title: "Student Performance Prediction System",

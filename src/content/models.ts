@@ -22,6 +22,10 @@ export interface Profile {
 }
 
 interface CaseStudy {
+  concepts?: string[];
+  proposedArchitecture?: string;
+  workflow?: "patient-consent";
+
   subtitle: string;
   status: string;
   role: string;

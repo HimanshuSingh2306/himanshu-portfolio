@@ -995,3 +995,111 @@ footer a {
     gap: 14px 24px;
   }
 }
+
+/* Native text keeps the proposed consent flow readable at high zoom. */
+.consent-flow {
+  --violet: #bdb4ff;
+  margin-top: 22px;
+  padding: clamp(12px, 3vw, 30px);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background: var(--panel);
+}
+[data-theme="light"] .consent-flow {
+  --violet: #57429a;
+}
+.consent-flow ol {
+  max-width: 510px;
+  margin: auto;
+}
+.consent-flow li,
+.decisions div {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  padding: 14px 18px;
+  background: var(--canvas);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+}
+.consent-flow li + li {
+  margin-top: 25px;
+}
+.consent-flow li:last-child {
+  border-color: var(--violet);
+}
+.consent-flow svg {
+  color: var(--violet);
+  flex: none;
+}
+.consent-flow span,
+.consent-flow figcaption {
+  display: block;
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.5;
+}
+.flow-arrow {
+  position: absolute;
+  left: 50%;
+  top: -22px;
+  transform: translateX(-50%);
+}
+.fork {
+  display: block;
+  width: 100%;
+  height: 32px;
+}
+.decisions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+}
+.decisions div {
+  flex-direction: column;
+  text-align: center;
+  gap: 5px;
+  margin: 0 5px;
+  border-color: currentColor;
+  color: var(--violet);
+}
+.decisions div:first-child {
+  color: var(--accent);
+}
+.decisions div svg {
+  color: inherit;
+}
+.decisions div::before {
+  content: "";
+  position: absolute;
+  top: -10px;
+  left: 50%;
+  width: 8px;
+  height: 8px;
+  border: solid var(--violet);
+  border-width: 0 2px 2px 0;
+  transform: translateX(-50%) rotate(45deg);
+}
+.consent-flow figcaption {
+  margin-top: 18px;
+  text-align: center;
+}
+@media (max-width: 540px) {
+  .consent-flow li {
+    gap: 9px;
+    padding: 12px;
+  }
+  .decisions div {
+    padding: 12px 6px;
+    margin: 0 3px;
+    font-size: 14px;
+  }
+}
+@media (min-width: 761px) {
+  .projects:has(.featured + .featured) .project:last-child:not(.featured) {
+    grid-column: 1/-1;
+    display: grid;
+    grid-template-columns: 42% 58%;
+    align-items: center;
+  }
+}

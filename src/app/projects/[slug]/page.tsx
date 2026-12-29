@@ -1,3 +1,4 @@
+import { ConsentFlow } from "@/components/consent-flow";
 import Link from "next/link";
 import Image from "next/image";
 import { Award } from "lucide-react";
@@ -38,7 +39,10 @@ export default async function Detail(props: Props) {
   const pending = !study && preview;
   const sections = [
     ["Problem statement", study?.problem],
-    ["Proposed solution", study?.proposedSolution],
+    [
+      study?.workflow ? "Overview & proposed solution" : "Proposed solution",
+      study?.proposedSolution,
+    ],
     ["Technical architecture", study?.architecture],
     ["Verified outcomes", study?.verifiedOutcomes],
   ] as const;
@@ -51,7 +55,9 @@ export default async function Detail(props: Props) {
       <div className="case-hero">
         <div>
           <span className="mono">
-            {p.kind === "study" ? ["Case study",p.category].filter(Boolean).join(" · ") : "Development preview"}
+            {p.kind === "study"
+              ? ["Case study", p.category].filter(Boolean).join(" · ")
+              : "Development preview"}
           </span>
           <h1>{p.title}</h1>
           {study && (
@@ -94,7 +100,7 @@ export default async function Detail(props: Props) {
       {images?.map((image) => (
         <Image key={image.src} {...image} alt={image.alt} />
       ))}
-      {p.kind !== "title" && (
+      {p.kind !== "title" && !study?.workflow && (
         <section>
           <h2>Overview</h2>
           <p>{p.summary}</p>
@@ -117,11 +123,16 @@ export default async function Detail(props: Props) {
       {study && (
         <>
           <section>
-            <h2>Implementation &amp; technology</h2>
+            <h2>
+              {study.workflow
+                ? "Prototype scope"
+                : "Implementation & technology"}
+            </h2>
             <Actions project={p} />
             <p>{study.implementation}</p>
             {study.modules && (
               <Entrance>
+                {study.workflow && <h3>Proposed features by role</h3>}
                 <div className="modules">
                   {study.modules.map((m) => (
                     <article key={m.name}>
@@ -134,6 +145,13 @@ export default async function Detail(props: Props) {
               </Entrance>
             )}
           </section>
+          {study.workflow === "patient-consent" && <ConsentFlow />}
+          {study.proposedArchitecture && (
+            <section>
+              <h2>Proposed Technical Architecture</h2>
+              <p>{study.proposedArchitecture}</p>
+            </section>
+          )}
           <section>
             <h2>My contribution</h2>
             <p>{study.contribution}</p>

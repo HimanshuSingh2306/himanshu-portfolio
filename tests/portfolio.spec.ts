@@ -73,7 +73,7 @@ test("case study availability matches publication status", async ({
   await expect(page.locator(".project")).toHaveCount(3);
   if (preview) {
     await expect(page.locator(".pending")).toHaveCount(2);
-    await page.locator(".study").nth(1).click();
+    await page.locator(".study").nth(2).click();
     await expect(
       page.getByRole("heading", { name: "Technical architecture" }),
     ).toBeVisible();
@@ -84,9 +84,9 @@ test("case study availability matches publication status", async ({
       /placeholder|pending|dev preview|preview layout/i,
     );
     await expect(page.locator(".pending,#experience")).toHaveCount(0);
-    expect((await request.get("/projects/anvaya-healthcare")).status()).toBe(
-      404,
-    );
+    expect(
+      (await request.get("/projects/student-performance-prediction")).status(),
+    ).toBe(404);
   }
 });
 
@@ -221,6 +221,57 @@ test("KAIRO AI study separates the team MVP from frontend previews", async ({
     }
   }
   await page.getByText("Back to projects").click();
+  await expect(page).toHaveURL(/#projects$/);
+  expect(errors).toEqual([]);
+});
+
+test("ANVAYA labels conceptual access and separates both consent outcomes", async ({
+  page,
+}) => {
+  const errors: string[] = [];
+  page.on("pageerror", (e) => errors.push(e.message));
+  page.on("console", (m) => {
+    if (m.type() === "error") errors.push(m.text());
+  });
+  await page.goto("/", { waitUntil: "networkidle" });
+  await page
+    .getByRole("link", { name: "View Case Study for ANVAYA Healthcare" })
+    .click();
+  await expect(page).toHaveURL(/projects\/anvaya-healthcare$/);
+  await expect(page.locator(".role")).toHaveText("Prototype");
+  await expect(page.locator("#hackathon")).toContainText(
+    "Internal College Round",
+  );
+  await expect(page.locator(".facts")).toContainText("6 members");
+  await expect(page.locator(".tags")).not.toContainText(
+    /MongoDB|Node.js|JWT|FHIR/,
+  );
+  await expect(page.locator(".resources a")).toHaveCount(0);
+  await expect(page.locator("figure figcaption")).toContainText(
+    "conceptual healthcare workflow",
+  );
+  await expect(page.locator("figure li")).toHaveCount(5);
+  const results = page.locator(".decisions div");
+  await expect(results.first()).toContainText("only the approved records");
+  await expect(results.last()).toContainText("no access");
+  for (const theme of ["dark", "light"]) {
+    if (theme === "light")
+      await page.getByRole("button", { name: "Switch to light theme" }).click();
+    await expect(page.locator("html")).toHaveAttribute("data-theme", theme);
+    for (const width of [320, 390, 768, 1024, 1440, 1920]) {
+      await page.setViewportSize({ width, height: 840 });
+      expect(
+        await page.evaluate(
+          () =>
+            document.documentElement.scrollWidth <= innerWidth &&
+            Array.from(
+              document.querySelectorAll("figure,figure li,.decisions div"),
+            ).every((el) => el.scrollWidth <= el.clientWidth + 1),
+        ),
+      ).toBeTruthy();
+    }
+  }
+  await page.getByText("← All projects").click();
   await expect(page).toHaveURL(/#projects$/);
   expect(errors).toEqual([]);
 });

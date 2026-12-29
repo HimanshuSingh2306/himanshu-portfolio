@@ -39,6 +39,12 @@ export function DocumentView({
 }) {
   return (
     <div>
+      <a href={file}>{resume ? "View Full Resume" : "Open PDF"} ↗</a>
+      {resume && (
+        <a download href={file}>
+          Download Resume ↓
+        </a>
+      )}
       <details>
         <summary>Preview {resume ? "resume" : "certificate"}</summary>
         <iframe
@@ -48,12 +54,6 @@ export function DocumentView({
           className="h-[65vh] w-full"
         />
       </details>
-      <a href={file}>{resume ? "View Full Resume" : "Open PDF"} ↗</a>
-      {resume && (
-        <a download href={file}>
-          Download Resume ↓
-        </a>
-      )}
     </div>
   );
 }

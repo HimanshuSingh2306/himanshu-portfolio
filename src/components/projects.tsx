@@ -9,6 +9,13 @@ export function Actions({ project: p }: { project: Project }) {
   if (p.kind === "title") return null;
   return (
     <>
+      {p.kind === "study" && p.study.concepts && (
+        <ul className="tags" aria-label="Project concepts">
+          {p.study.concepts.map((tag) => (
+            <li key={tag}>{tag}</li>
+          ))}
+        </ul>
+      )}
       {p.technologies.length > 0 && (
         <ul className="tags">
           {p.technologies.map((t) => (
@@ -120,6 +127,12 @@ export function ProjectCard({
             <strong>{study.subtitle}</strong>
             <p className="role">
               {study.status} · {study.role}
+              {study.workflow && (
+                <>
+                  <br />
+                  {study.development}
+                </>
+              )}
             </p>
           </>
         )}
