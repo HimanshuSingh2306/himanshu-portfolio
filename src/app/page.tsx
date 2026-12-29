@@ -78,14 +78,11 @@ export default function Home() {
       title: "Education",
       body: data.education.map((e) => (
         <TimelineEntry
-          key={e.institution}
+          key={e.title}
           education
-          title={[e.qualification, e.field].filter(Boolean).join(" · ")}
-          date={e.period ?? "Expected graduation · " + e.expectedGraduation}
+          {...e}
           organization={e.institution}
-          performance={e.cgpa}
-          logo={e.logo}
-          accomplishments={e.accomplishments}
+          performance={e.score}
         />
       )),
     },

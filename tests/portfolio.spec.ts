@@ -70,7 +70,7 @@ test("case study availability matches publication status", async ({
   request,
 }) => {
   await page.goto("/");
-  await expect(page.locator(".project")).toHaveCount(5);
+  await expect(page.locator(".project")).toHaveCount(3);
   if (preview) {
     await expect(page.locator(".pending")).toHaveCount(2);
     await page.locator(".study").first().click();
@@ -113,7 +113,7 @@ test("sticky navigation leaves section headings visible", async ({ page }) => {
     }
   }
   if (preview) {
-    await expect(page.locator(".skill")).toHaveCount(5);
+    await expect(page.locator(".skill")).toHaveCount(7);
     await expect(page.locator("#experience .timeline")).toHaveCount(1);
   }
 });
@@ -147,4 +147,36 @@ test("contact links, resume preview and download use approved resources", async 
   const result = await download;
   expect(result.suggestedFilename()).toBe("himanshu-singh.pdf");
   expect(await result.failure()).toBeNull();
+});
+
+test("approved education, skills and project inventory", async ({
+  page,
+  request,
+}) => {
+  await page.goto("/");
+  await expect(page.locator("#education .academic-score strong")).toHaveText([
+    "CGPA 9.0",
+    "87.8%",
+    "93%",
+  ]);
+  await expect(page.locator("#education")).toContainText("Mathematics 98/100");
+  await expect(page.locator(".skill")).toHaveCount(7);
+  await expect(page.locator(".skill .tags li")).toHaveCount(39);
+  await expect(page.locator('img[src="/skills/cplusplus.webp"]')).toBeVisible();
+  await expect(page.locator(".project h3")).toHaveText([
+    "KAIRO AI",
+    "ANVAYA Healthcare",
+    "Student Performance Prediction System",
+  ]);
+  await expect(page.locator(".project .art small")).toHaveText(
+    Array(3).fill("Concept artwork"),
+  );
+  for (const slug of ["student-expense-tracker", "android-java-firebase"]) {
+    expect((await request.get("/projects/" + slug)).status()).toBe(404);
+  }
+  for (const href of await page
+    .locator('a[href^="/"]')
+    .evaluateAll((links) => links.map((a) => a.getAttribute("href")!))) {
+    expect((await request.get(href)).status(), href).toBe(200);
+  }
 });

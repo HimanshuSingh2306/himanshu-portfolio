@@ -1,6 +1,6 @@
 # Himanshu Singh — Portfolio specification and implementation plan
 
-**Owner approved Phase 2 and authorized Phase 3 only. Keep a clean Git history. Production pushes, merges and public deployment require explicit permission.
+**Phase 3.1 and Phase 4 batches 1 and 2 approved.** Keep a clean Git history. Production pushes, merges and public deployment require explicit permission.
 
 ## Repository and purpose
 
@@ -36,8 +36,6 @@ Omit empty sections and their navigation links. Keep pending material outside pu
 - KAIRO AI
 - ANVAYA Healthcare
 - Student Performance Prediction System
-- Student Expense Tracker
-- Android Application using Java and Firebase
 
 No description, status, technology beyond the supplied wording, ownership claim, metric, link or ranking is inferred.
 
@@ -74,7 +72,7 @@ After every implementation phase run lint, strict type checking, production buil
 | 1. Requirements and planning | Inspect checkout, separate confirmed facts from missing details, review design and architecture, record owner approval before coding. No runnable app exists at this stage. |
 | 2. Foundation | Establish tooling, tokens, fonts, typed content, .gitignore, lockfile, README, development guide and AGENTS.md. A clean npm ci reproduces the build and a smoke test verifies the home route and heading. |
 | 3. Responsive UI | Implement the section system, conditional navigation and interactions. Verify anchors, keyboard menu, focus return, reduced motion and hidden empty sections. Test touch controls, typography, navigation and cards at 320, 390, 768, 1024 and 1440px with no horizontal overflow. |
-| 4. Content and assets | Verify all five titles, profile facts and every additional claim against owner input. Test published detail pages, unknown slugs, image loading, resume preview and download where supplied. Confirm unpublished data stays absent. |
+| 4. Content and assets | Verify all three titles, profile facts and every additional claim against owner input. Test published detail pages, unknown slugs, image loading, resume preview and download where supplied. Confirm unpublished data stays absent. |
 | 5. Quality | Test production build in Chromium, Firefox and WebKit where available. Check keyboard order, visible focus, 200% zoom, WCAG 2.2 AA contrast, accessible names and touch targets. Require no broken internal links, console errors or serious automated accessibility findings. Verify external destinations, favicon, social metadata, sitemap and robots. Target 90+ in each Lighthouse category on mobile and desktop. Report measured scores, environment and any shortfalls. |
 | 6. GitHub and Vercel | Obtain explicit permissions for production push and public release. Verify the approved commit on the live HTTPS URL from an independent client, including contact, assets, canonical origin, redirects and indexing. Record the deployment and rollback target. |
 | 7. Handoff | Finish README and AGENTS.md with setup, directory map, content and asset updates, projects, certificates, PDF replacement, theme tokens, verification, deployment, privacy and rollback. Validate instructions from a clean install and rerun checks. |

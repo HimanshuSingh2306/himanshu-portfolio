@@ -51,17 +51,17 @@ export type Project = { title: string; slug: string } & (
 export interface Background {
   education: {
     institution: string;
-    qualification?: string;
-    period?: string;
+    title: string;
+    authority: string;
+    date: string;
+    score: string;
+    detail?: string;
     logo?: ImageAsset;
     accomplishments?: string[];
-    field: string;
-    expectedGraduation: number;
-    cgpa?: string;
   }[];
   skills: {
     category: string;
-    items: (string | { name: string; icon: ImageAsset })[];
+    items: { name: string; icon?: string; status?: "Basic" | "Learning" }[];
   }[];
   experience: {
     kind: "internship" | "training" | "industrial training" | "summer training";

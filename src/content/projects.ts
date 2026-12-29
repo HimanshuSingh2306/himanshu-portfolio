@@ -8,10 +8,4 @@ export const projects: Project[] = [
     title: "Student Performance Prediction System",
     slug: "student-performance-prediction",
   },
-  { kind: "title", title: "Student Expense Tracker", slug: "student-expense-tracker" },
-  {
-    kind: "title",
-    title: "Android Application using Java and Firebase",
-    slug: "android-java-firebase",
-  },
 ];

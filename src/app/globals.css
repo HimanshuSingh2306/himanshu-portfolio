@@ -299,7 +299,6 @@ h3 {
   grid-column: span 2;
   overflow: hidden;
 }
-.project:nth-child(-n + 2),
 .gallery > *,
 .split > * {
   grid-column: span 3;
@@ -499,7 +498,7 @@ footer a {
     grid-column: span 3;
   }
   .projects .project:last-child {
-    grid-column: span 6;
+    grid-column: 2 / span 4;
   }
 }
 @media (max-width: 760px) {
@@ -674,7 +673,7 @@ footer a {
   padding: 24px;
   transition: border-color 0.2s;
 }
-.skill:nth-child(-n + 2) {
+.skill:nth-child(n) {
   grid-column: span 3;
 }
 .skill:hover {
@@ -685,17 +684,75 @@ footer a {
 }
 .skill h3 {
   font-size: 21px;
-  margin: 18px 0;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 0 0 18px;
 }
-.skill .tags,
-.unlisted {
-  margin: auto 0 0;
+.skill .tags {
+  margin: 0;
+  max-width: 100%;
 }
-.unlisted {
-  padding: 4px 12px;
+.skill svg,
+.skill img {
+  flex: none;
+}
+.skill .tags li {
+  max-width: 100%;
+  padding: 6px 10px;
+  transition: border-color 0.2s;
+  line-height: 1.5;
+}
+.skill .tags li:hover {
+  border-color: var(--accent);
+}
+.skill .tags img {
+  width: 21px;
+  height: 21px;
+  border-radius: 5px;
+  background: #f4f6f8;
+  padding: 2px;
+}
+.skill small {
+  font: 11px var(--font-mono);
+  color: var(--accent);
+  border-left: 1px solid var(--line);
+  padding-left: 7px;
+}
+.skill:nth-child(n):last-child {
+  grid-column: span 6;
+}
+.academic-score {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 16px;
+  margin-top: 12px;
+}
+.academic-score strong {
+  color: var(--accent);
+  font-size: 1.25rem;
+}
+.academic-score span {
+  font-size: 14px;
   color: var(--muted);
-  border: 1px dashed var(--line);
-  border-radius: 20px;
+}
+@media (min-width: 1051px) {
+  #education .record {
+    position: relative;
+    padding-right: 210px;
+  }
+  .academic-score {
+    position: absolute;
+    right: 26px;
+    top: 24px;
+    margin: 0;
+    align-items: flex-end;
+    flex-direction: column;
+  }
+  .academic-score strong {
+    font-size: 1.6rem;
+  }
 }
 .timeline::before {
   content: "";
@@ -751,7 +808,7 @@ footer a {
   .skill:nth-child(n) {
     grid-column: span 3;
   }
-  .skill:last-child {
+  .skill:nth-child(n):last-child {
     grid-column: span 6;
   }
 }

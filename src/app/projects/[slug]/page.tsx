@@ -44,11 +44,13 @@ export default async function Detail({
       <h1>{p.title}</h1>
       <Actions project={p} />
       {preview && p.kind === "title" && <p>Technology tags pending</p>}
-      {images?.length
-        ? images.map((image) => (
-            <Image key={image.src} {...image} alt={image.alt} />
-          ))
-        : preview && <Artwork index={projects.indexOf(p)} />}
+      {images?.length ? (
+        images.map((image) => (
+          <Image key={image.src} {...image} alt={image.alt} />
+        ))
+      ) : (
+        <Artwork index={projects.indexOf(p)} />
+      )}
       {sections.map(
         ([title, content]) =>
           (content || preview) && (

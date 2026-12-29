@@ -70,7 +70,7 @@ export function Artwork({ index }: { index: number }) {
           );
         })}
       </svg>
-      <small>Screenshot placeholder</small>
+      <small>Concept artwork</small>
     </div>
   );
 }
@@ -98,7 +98,7 @@ export function ProjectCard({
           sizes="(max-width:760px) 90vw, (max-width:1050px) 50vw, 588px"
         />
       ) : (
-        preview && <Artwork index={index} />
+        <Artwork index={index} />
       )}
       <div className="pad">
         <span className="mono">

@@ -2,7 +2,9 @@ import Image from "next/image";
 import {
   BrainCircuit,
   PanelsTopLeft,
-  Database,
+  ChartNoAxesCombined,
+  Smartphone,
+  Network,
   Terminal,
   Wrench,
   GraduationCap,
@@ -11,42 +13,44 @@ import {
 import type { Background, ImageAsset } from "@/content/models";
 
 const categories = new Map([
-  ["Programming languages", Terminal],
-  ["AI & machine learning", BrainCircuit],
-  ["Web development", PanelsTopLeft],
-  ["Databases & backend", Database],
-  ["Development tools", Wrench],
+  ["Programming Languages", Terminal],
+  ["Artificial Intelligence & Machine Learning", BrainCircuit],
+  ["Web Development", PanelsTopLeft],
+  ["Data Science", ChartNoAxesCombined],
+  ["Android Development", Smartphone],
+  ["Data Structures & Algorithms", Network],
+  ["Development Tools & Platforms", Wrench],
 ]);
 
 export function Skills({ groups }: { groups: Background["skills"] }) {
-  const entries = groups.length
-    ? groups
-    : Array.from(categories.keys(), (category) => ({ category, items: [] }));
   return (
     <div className="skill-grid">
-      {entries.map(({ category, items }) => {
+      {groups.map(({ category, items }) => {
         const Icon = categories.get(category) ?? Terminal;
         return (
           <article className="skill panel" key={category}>
-            <Icon aria-hidden size={25} strokeWidth={1.6} />
-            <h3>{category}</h3>
-            {items.length ? (
-              <ul className="tags">
-                {items.map((item) => {
-                  const name = typeof item === "string" ? item : item.name;
-                  return (
-                    <li key={name}>
-                      {typeof item !== "string" && (
-                        <Image {...item.icon} alt="" width={18} height={18} />
-                      )}
-                      {name}
-                    </li>
-                  );
-                })}
-              </ul>
-            ) : (
-              <span className="unlisted">Skills pending</span>
-            )}
+            <h3>
+              <Icon size={22} aria-hidden />
+              {category}
+            </h3>
+            <ul className="tags">
+              {items.map(({ name, icon, status }) => (
+                <li key={name}>
+                  {icon && (
+                    <Image
+                      src={"/skills/" + icon + ".webp"}
+                      alt=""
+                      unoptimized
+                      loading="eager"
+                      width={20}
+                      height={20}
+                    />
+                  )}
+                  <span>{name}</span>
+                  {status && <small>{status}</small>}
+                </li>
+              ))}
+            </ul>
           </article>
         );
       })}
@@ -61,6 +65,8 @@ interface Entry {
   logo?: ImageAsset;
   education?: boolean;
   performance?: string;
+  authority?: string;
+  detail?: string;
   responsibilities?: string[];
   accomplishments?: string[];
 }
@@ -71,6 +77,8 @@ export function TimelineEntry({
   logo,
   education,
   performance,
+  authority,
+  detail,
   responsibilities,
   accomplishments,
 }: Entry) {
@@ -88,7 +96,13 @@ export function TimelineEntry({
         <span className="mono">{date}</span>
         <h3>{title}</h3>
         {organization && <p>{organization}</p>}
-        {performance && <p>CGPA {performance}</p>}
+        {authority && <p>{authority}</p>}
+        {performance && (
+          <div className="academic-score">
+            <strong>{performance}</strong>
+            {detail && <span>{detail}</span>}
+          </div>
+        )}
         {responsibilities?.length ? (
           <ul>
             {responsibilities.map((line) => (

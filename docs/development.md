@@ -28,3 +28,9 @@ Playwright starts and stops the built app on loopback. Rebuild after changes bef
 Run npm run dev to see the labelled development preview. This mode is selected exclusively by Next.js development mode. Abstract artwork marks missing screenshots. Empty sections are omitted from production. Use PLAYWRIGHT_PREVIEW=http://localhost:3000 npm test with the development server running to verify preview behavior. Leave PLAYWRIGHT_PREVIEW unset for production checks.
 
 For a project detail page, change the project kind to study and supply the fields in src/content/models.ts. Confirm all claims and links. Use a reviewed public PDF for resume controls and redacted assets for credentials. Never place unpublished assets in public.
+
+## Education and skills
+
+Edit src/content/background.ts to update scores, dates, skills and optional Basic or Learning labels. The icon field is the filename without the extension in public/skills. The 64px WebP logos are rendered from Devicon 2.18.0 original SVGs. See public/skills/devicon-license.txt. Text-only tags are supported. Update the resume separately and verify its selectable text, page count, privacy and contact links.
+
+The three approved projects use concept covers until the owner provides screenshots. Keep detailed claims unpublished until Batch 3 approval.
