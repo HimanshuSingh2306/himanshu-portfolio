@@ -6,12 +6,13 @@ export function Certificate({
 }: {
   item: Background["certifications"][number];
 }) {
+  if (!item.received || !item.publiclyVisible) return null;
   const media = item.preview;
   return (
     <article className="panel">
       <h3>{item.title}</h3>
       <p>
-        {item.issuer} · {item.date}
+        {[item.issuer, item.date].filter(Boolean).join(" · ")}
       </p>
       {item.verification && <a href={item.verification}>Verify credential ↗</a>}
       {media?.kind === "image" && (

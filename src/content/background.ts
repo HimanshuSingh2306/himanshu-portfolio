@@ -1,3 +1,5 @@
+import { experience } from "./experience";
+import { certifications } from "./certifications";
 import type { Background } from "./models";
 
 export const background: Background = {
@@ -106,7 +108,7 @@ export const background: Background = {
       ],
     },
   ],
-  experience: [],
+  experience,
   achievements: [],
-  certifications: [],
+  certifications,
 };

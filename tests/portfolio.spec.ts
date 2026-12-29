@@ -72,7 +72,7 @@ test("case study availability matches publication status", async ({
   await page.goto("/");
   await expect(page.locator(".project")).toHaveCount(3);
   if (preview) {
-    await expect(page.locator(".pending")).toHaveCount(2);
+    await expect(page.locator(".pending")).toHaveCount(0);
     await page.locator(".study").nth(2).click();
     await expect(
       page.getByRole("heading", { name: "Model evaluation" }),
@@ -83,7 +83,7 @@ test("case study availability matches publication status", async ({
     await expect(page.locator("body")).not.toContainText(
       /placeholder|pending|dev preview|preview layout/i,
     );
-    await expect(page.locator(".pending,#experience")).toHaveCount(0);
+    await expect(page.locator(".pending,#credentials")).toHaveCount(0);
     expect(
       (await request.get("/projects/student-performance-prediction-system")).status(),
     ).toBe(200);
@@ -116,7 +116,7 @@ test("sticky navigation leaves section headings visible", async ({ page }) => {
   }
   if (preview) {
     await expect(page.locator(".skill")).toHaveCount(7);
-    await expect(page.locator("#experience .timeline")).toHaveCount(1);
+    await expect(page.locator("#experience article")).toHaveCount(3);
   }
 });
 
@@ -306,4 +306,43 @@ test("prediction study shows repository results and original screens without a d
         Array.from(document.querySelectorAll(".scores,.scores td,.scores th,.streamlit")).every(el => el.scrollWidth <= el.clientWidth+1)),String(width)).toBeTruthy();
     }
   }
+});
+
+test("training separates projects and keeps private documents hidden", async ({ page }) => {
+  await page.goto("/", { waitUntil: "networkidle" });
+  const entries = page.locator("#experience article");
+  await expect(entries.locator(".period strong")).toHaveText(["IBM PBEL", "MNNIT Allahabad", "Netcamp"]);
+  await expect(entries.first()).toContainText("Grok API");
+  await expect(entries.first()).toContainText("₹4,000");
+  await expect(entries.first()).not.toContainText(/6,607|0.7721|Streamlit/);
+  await expect(entries.last()).toContainText("approximately 35 beginner-level");
+  await expect(entries.last().locator("time")).toHaveCount(0);
+  await expect(entries.locator(".training-meta span:last-child")).toHaveText([
+    "Completion certificate received", "Completion certificate received", "4 certificates received",
+  ]);
+  await expect(page.locator('#credentials, [href*="/certificates/"], [src*="/certificates/"]')).toHaveCount(0);
+  await expect(entries.locator("a")).toHaveCount(1);
+  for (const summary of await entries.locator("summary").all()) {
+    await summary.focus();
+    await summary.press("Enter");
+    await expect(summary.locator("..").locator("ul")).toBeVisible();
+    await summary.press("Space");
+    await expect(summary.locator("..").locator("ul")).toBeHidden();
+    await summary.press("Enter");
+  }
+  for (const theme of ["dark", "light"]) {
+    if (theme === "light") await page.getByRole("button", { name: "Switch to light theme" }).click();
+    await expect(page.locator("html")).toHaveAttribute("data-theme", theme);
+    for (const width of [320, 390, 768, 1024, 1440, 1920]) {
+      await page.setViewportSize({ width, height: 860 });
+      expect(await entries.evaluateAll(items =>
+        document.documentElement.scrollWidth <= innerWidth &&
+        new Set(items.map(el => el.getBoundingClientRect().left)).size === 1 &&
+        items.every(el => el.scrollWidth <= el.clientWidth + 1)
+      ), theme + width).toBeTruthy();
+    }
+  }
+  await entries.nth(1).getByRole("link").click();
+  await expect(page).toHaveURL(/projects\/student-performance-prediction-system$/);
+  await expect(page.getByText(/Kaggle dataset/)).toBeVisible();
 });

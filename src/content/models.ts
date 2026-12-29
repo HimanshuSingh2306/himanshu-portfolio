@@ -81,27 +81,50 @@ export interface Background {
     category: string;
     items: { name: string; icon?: string; status?: "Basic" | "Learning" }[];
   }[];
-  experience: {
-    kind: "internship" | "training" | "industrial training" | "summer training";
-    organization: string;
-    logo?: ImageAsset;
-    role: string;
-    period: string;
-    responsibilities: string[];
-    accomplishments?: string[];
-  }[];
+  experience: Experience[];
   achievements: {
     event: string;
     date: string;
     role?: string;
     outcome?: string;
   }[];
-  certifications: {
-    title: string;
-    issuer: string;
-    date: string;
-    verification?: Url;
-    preview?: { kind: "image"; image: ImageAsset } | { kind: "pdf"; file: Pdf };
-  }[];
+  certifications: Credential[];
   resume?: { file: Pdf; title: string };
+}
+
+export interface Experience {
+  id: "pbel" | "mnnit" | "netcamp";
+  organization: string;
+  title: string;
+  category: string;
+  domain?: string;
+  startDate?: string;
+  endDate?: string;
+  duration?: string;
+  mode?: "Virtual" | "Offline" | "Hybrid";
+  status: "Completed" | "Ongoing" | "Incomplete";
+  description: string;
+  detailLabel: string;
+  responsibilities: string[];
+  technologies: string[];
+  outcomes?: string[];
+  achievement?: string;
+  projectTitle?: string;
+  associatedProjectSlug?: string;
+  stipend?: { amount: number; currency: "INR" };
+  logo?: ImageAsset;
+  supportingLinks?: Url[];
+}
+
+export interface Credential {
+  id: string;
+  experienceId?: Experience["id"];
+  title: string;
+  issuer?: string;
+  date?: string;
+  credentialId?: string;
+  received: boolean;
+  publiclyVisible: boolean;
+  verification?: Url;
+  preview?: { kind: "image"; image: ImageAsset } | { kind: "pdf"; file: Pdf };
 }

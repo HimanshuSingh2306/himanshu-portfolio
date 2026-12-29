@@ -151,7 +151,7 @@ export const projects: Project[] = [
       development: "Jupyter Notebook → Streamlit",
       problem: "How closely can a model estimate a student’s examination score from study habits, past performance and learning conditions?",
       proposedSolution: "I compared three regression models on the same held-out records, then deployed the model with the lowest prediction error.",
-      implementation: "The dataset contains 20 columns, including the target, Exam_Score. I filled missing teacher quality, parental education and distance values with Medium, High School and Near, respectively. I mapped ordered categories to numbers and used one-hot encoding for nominal features.",
+      implementation: "For my individual training project at MNNIT Allahabad, I used a Kaggle dataset with 20 columns, including the target, Exam_Score. I filled missing teacher quality, parental education and distance values with Medium, High School and Near, respectively. I mapped ordered categories to numbers and used one-hot encoding for nominal features.",
       contribution: "I created Study_Efficiency by multiplying study hours by attendance. I trained the models on 80% of the records, evaluated them on the remaining 20% and saved the selected model with Joblib.",
       prediction: {
         dataset: "6,607 records",

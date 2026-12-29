@@ -36,3 +36,9 @@ Edit src/content/background.ts to update scores, dates, skills and optional Basi
 ## Featured projects
 
 All three studies are published locally. Keep conceptual card covers separate from the original Streamlit screenshots in the prediction study. The numbered PNGs follow the source file timestamps in HimanshuSingh2306/1st_project at fb4f25a. Model results follow the evaluation table in that revision. To enable Live Demo, verify the direct Streamlit URL and add it as demo on the project in src/content/projects.ts. Update the link assertions and recheck the resume separately.
+
+## Experience and certificates
+
+Edit the ordered entries in src/content/experience.ts. Use ISO calendar dates and omit unknown dates. Link a published project by associatedProjectSlug. The PBEL extension has a separate title and does not inherit the training project's metrics.
+
+src/content/certifications.ts associates records by experienceId. Receipt counts are independent of publication. Keep publiclyVisible false until explicit approval and privacy review. Never put original documents, sensitive IDs or unapproved assets in public or version control. Only reference reviewed, redacted copies. Review certificate wording and issuer details against original documents before publication.

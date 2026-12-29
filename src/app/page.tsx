@@ -1,3 +1,4 @@
+import { ExperienceTimeline } from "@/components/experience";
 import { Skills, TimelineEntry } from "@/components/background";
 import { SocialLinks } from "@/components/social";
 import Image from "next/image";
@@ -10,6 +11,7 @@ import { Blueprint } from "@/components/blueprint";
 import { ProjectCard, preview } from "@/components/projects";
 import { Certificate, DocumentView } from "@/components/records";
 
+const published = data.certifications.filter(item => item.received && item.publiclyVisible);
 const contact = profile.contact;
 const channels = [
   { label: "Email", url: contact?.email && "mailto:" + contact.email },
@@ -88,28 +90,14 @@ export default function Home() {
     },
     {
       name: "Experience",
-      title: "Experience & training",
+      title: "Experience & Training",
       hide: !data.experience.length,
-      body: data.experience.length
-        ? data.experience.map((e) => (
-            <TimelineEntry
-              key={e.organization + e.period}
-              {...e}
-              title={e.role}
-              date={e.period + " · " + e.kind}
-            />
-          ))
-        : preview && (
-            <TimelineEntry
-              title="Internship or training"
-              date="Preview · Details pending"
-            />
-          ),
+      body: <ExperienceTimeline entries={data.experience} certificates={data.certifications} />,
     },
     {
       name: "Credentials",
       title: "Achievements & certifications",
-      hide: !data.achievements.length && !data.certifications.length,
+      hide: !data.achievements.length && !published.length,
       body: (
         <div className="gallery">
           {data.achievements.map((a) => (
@@ -120,15 +108,9 @@ export default function Home() {
               <p>{a.outcome}</p>
             </article>
           ))}
-          {data.certifications.map((item) => (
-            <Certificate key={item.title} item={item} />
+          {published.map((item) => (
+            <Certificate key={item.id} item={item} />
           ))}
-          {preview && !data.achievements.length && (
-            <Pending title="Achievement" icon={Award} />
-          )}
-          {preview && !data.certifications.length && (
-            <Pending title="Certificate" icon={FileText} />
-          )}
         </div>
       ),
     },
@@ -152,7 +134,7 @@ export default function Home() {
         preview && <p>Contact details pending · Email, GitHub and LinkedIn</p>
       ),
     },
-  ].filter((s) => preview || !s.hide);
+  ].filter((s) => !s.hide);
 
   return (
     <>
