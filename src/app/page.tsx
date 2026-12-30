@@ -1,0 +1,199 @@
+import { CopyEmail } from "@/components/copy-email";
+import { ExperienceTimeline } from "@/components/experience";
+import { Skills, TimelineEntry } from "@/components/background";
+import { SocialLinks } from "@/components/social";
+import Image from "next/image";
+import { ArrowDown, ArrowUp, FileDown, FileText, Award } from "lucide-react";
+import { profile } from "@/content/profile";
+import { background as data } from "@/content/background";
+import { projects } from "@/content/projects";
+import { SectionEntrances } from "@/components/section-entrances";
+import { Navigation } from "@/components/navigation";
+import { Blueprint } from "@/components/blueprint";
+import { ProjectCard, preview } from "@/components/projects";
+import { Milestones, Learning } from "@/components/recognition";
+import { DocumentView } from "@/components/records";
+
+import { PageData } from "@/components/page-data";
+import { pageMetadata } from "@/content/seo";
+
+export const metadata = pageMetadata();
+
+const contact = profile.contact;
+const channels = [
+  { label: "Email", url: contact?.email && "mailto:" + contact.email },
+  { label: "GitHub", url: contact?.github },
+  { label: "LinkedIn", url: contact?.linkedin },
+  ...(contact?.other ?? []),
+].filter((c) => c.url);
+
+function Profiles() {
+  return channels.map((c) => (
+    <a key={c.label} href={c.url}>
+      {c.label} ↗
+    </a>
+  ));
+}
+
+function Pending({ title, icon: Icon }: { title: string; icon: typeof Award }) {
+  return (
+    preview && (
+      <div className="pending">
+        <Icon aria-hidden />
+        <span>{title} · Placeholder</span>
+      </div>
+    )
+  );
+}
+
+export default function Home() {
+  const sections = [
+    {
+      name: "Projects",
+      title: "Featured projects",
+      body: (
+        <div className="projects">
+          {projects.map((project, index) => (
+            <ProjectCard key={project.slug} project={project} index={index} />
+          ))}
+        </div>
+      ),
+    },
+    {
+      name: "About",
+      title: "About me",
+      body: <p className="intro">{profile.bio}</p>,
+    },
+    {
+      name: "Skills",
+      title: "Technical skills",
+      hide: !data.skills.length,
+      body: <Skills groups={data.skills} />,
+    },
+    {
+      name: "Education",
+      title: "Education",
+      body: data.education.map((e) => (
+        <TimelineEntry
+          key={e.title}
+          education
+          {...e}
+          organization={e.institution}
+          performance={e.score}
+        />
+      )),
+    },
+    {
+      name: "Experience",
+      title: "Experience & Training",
+      hide: !data.experience.length,
+      body: <ExperienceTimeline entries={data.experience} certificates={data.certifications} />,
+    },
+    {
+      name: "Achievements",
+      title: "Achievements & Milestones",
+      body: <Milestones />,
+    },
+    {
+      name: "Credentials",
+      title: "Certifications & Continuous Learning",
+      body: <Learning />,
+    },
+    {
+      name: "Resume",
+      title: "Resume",
+      hide: !data.resume,
+      body: data.resume ? (
+        <DocumentView {...data.resume} resume />
+      ) : (
+        <Pending title="Resume PDF" icon={FileText} />
+      ),
+    },
+    {
+      name: "Contact",
+      title: "Get in touch",
+      hide: !channels.length,
+      body: channels.length ? (
+        <>
+          {contact?.email && <CopyEmail email={contact.email} />}
+          <Profiles />
+        </>
+      ) : (
+        preview && <p>Contact details pending · Email, GitHub and LinkedIn</p>
+      ),
+    },
+  ].filter((s) => !s.hide);
+
+  return (
+    <>
+      <a className="skip" href="#main">
+        Skip to content
+      </a>
+      <Navigation
+        name={profile.name}
+        items={["Home", ...sections.map((section) => section.name)]}
+      />
+      <main id="main" tabIndex={-1} className="wrap">
+        <PageData />
+        <section id="home" className="hero">
+          <div>
+            <div className="eyebrow mono">
+              {data.education[0]?.date} {preview && " / Dev preview"}
+            </div>
+            <h1>
+              {profile.name}
+              <span>.</span>
+            </h1>
+            <h2>{profile.role}</h2>
+            <p>{profile.introduction}</p>
+            <div className="actions">
+              <a className="cta" href="#projects">
+                Explore My Work <ArrowDown size={18} />
+              </a>
+              {data.resume && (
+                <a className="resume-action" href="#resume">
+                  <FileDown size={18} /> Resume
+                </a>
+              )}
+              <SocialLinks />
+            </div>
+          </div>
+          <div className="identity">
+            <Blueprint />
+            {profile.portrait && (
+              <Image
+                className="portrait"
+                {...profile.portrait}
+                alt={profile.portrait.alt}
+                preload
+                sizes="(max-width:760px) 180px, 260px"
+              />
+            )}
+          </div>
+        </section>
+        <SectionEntrances />
+        {sections.map(({ name, title, body }, i) => (
+          <section
+            className="portfolio-section"
+            id={name.toLowerCase()}
+            key={name}
+          >
+            <div data-entrance="">
+              <div className="heading">
+                <span className="mono">/ 0{i + 1}</span>
+                <h2>{title}</h2>
+              </div>
+              {body}
+            </div>
+          </section>
+        ))}
+      </main>
+      <footer className="wrap bar">
+        <span>© {profile.name}</span>
+        <a href="#home">
+          Back to top <ArrowUp size={16} />
+        </a>
+      </footer>
+    </>
+  );
+}
